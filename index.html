@@ -1,0 +1,1492 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CV Atölyesi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&family=Archivo:wght@400;500;600;700;800&family=Libre+Baskerville:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E9EBEF; --panel:#FFFFFF; --panel-2:#F6F7F9;
+  --ink:#1A1F2B; --muted:#697084; --faint:#9AA1B1;
+  --line:#E3E6EC; --line-2:#EDEFF3;
+  --brand:#34408B; --brand-ink:#fff; --brand-soft:#EEF0FA;
+  --ok:#1E8E5A;
+  --radius:14px; --radius-sm:10px;
+  --shadow-sm:0 1px 2px rgba(20,25,40,.06);
+  --shadow:0 1px 2px rgba(20,25,40,.05), 0 10px 30px rgba(20,25,40,.08);
+  --shadow-paper:0 1px 1px rgba(20,25,40,.04), 0 18px 50px rgba(20,25,40,.16);
+  --ui:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:var(--ui);background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;font-size:14px}
+button{font-family:inherit;cursor:pointer}
+input,textarea,select{font-family:inherit}
+a{color:inherit}
+.hidden{display:none!important}
+
+/* ---------- buttons ---------- */
+.btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);color:var(--ink);
+  padding:8px 13px;border-radius:10px;font-size:13px;font-weight:500;transition:.15s;white-space:nowrap}
+.btn:hover{border-color:#cdd2dc;background:#fbfbfc}
+.btn svg{width:15px;height:15px}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:#fff}
+.btn.primary:hover{background:#2c367a;border-color:#2c367a}
+.btn.ghost{border-color:transparent;background:transparent}
+.btn.ghost:hover{background:#dfe2e9}
+.btn.sm{padding:6px 10px;font-size:12.5px;border-radius:8px}
+.btn.danger:hover{color:#b42318;border-color:#f1c9c4;background:#fdf3f2}
+.icon-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:9px;border:1px solid var(--line);background:var(--panel);color:var(--muted)}
+.icon-btn:hover{color:var(--ink);border-color:#cdd2dc}
+.icon-btn svg{width:16px;height:16px}
+
+/* ---------- top bar ---------- */
+.topbar{height:60px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px;padding:0 20px;position:sticky;top:0;z-index:30}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.2px;font-size:16px}
+.brand .logo{width:30px;height:30px;border-radius:9px;background:var(--brand);display:grid;place-items:center;color:#fff;font-family:'Source Serif 4',serif;font-weight:700;font-size:17px}
+.brand small{display:block;font-weight:500;font-size:11px;color:var(--muted);letter-spacing:.2px;margin-top:-2px}
+.spacer{flex:1}
+
+/* ---------- gallery ---------- */
+.wrap{max-width:1180px;margin:0 auto;padding:34px 24px 80px}
+.welcome{background:linear-gradient(180deg,#f7f8fc,var(--panel));border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:26px;position:relative;overflow:hidden}
+.welcome::before{content:'';position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--brand)}
+.welcome h2{font-size:19px;font-weight:700;letter-spacing:-.3px;color:var(--ink);margin:0 0 7px}
+.welcome p{color:var(--muted);font-size:14px;line-height:1.6;margin:0;max-width:760px}
+.welcome-by{margin-top:13px;padding-top:11px;border-top:1px solid var(--line);font-size:12.5px;color:var(--faint);font-weight:500}
+@media(max-width:600px){.welcome{padding:18px 18px}.welcome h2{font-size:17px}}
+.gtitle{font-size:26px;font-weight:700;letter-spacing:-.4px}
+.gsub{color:var(--muted);margin-top:5px;font-size:14px}
+.ghead{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(214px,1fr));gap:24px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;transition:.18s;position:relative}
+.card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#d6dae2}
+.card .preview{position:relative;background:#f1f2f5;aspect-ratio:210/297;overflow:hidden;cursor:pointer;border-bottom:1px solid var(--line)}
+.card .preview .thumb-inner{position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none}
+.card .meta{padding:12px 13px 13px}
+.card .nm{font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .dt{color:var(--faint);font-size:11.5px;margin-top:3px;display:flex;align-items:center;gap:5px}
+.card .tplchip{position:absolute;top:9px;left:9px;background:rgba(26,31,43,.78);color:#fff;font-size:10.5px;font-weight:600;letter-spacing:.3px;padding:3px 8px;border-radius:20px;backdrop-filter:blur(4px)}
+.card .cardmenu{position:absolute;top:8px;right:8px;opacity:0;transition:.15s}
+.card:hover .cardmenu{opacity:1}
+.card .cardmenu .icon-btn{width:30px;height:30px;background:rgba(255,255,255,.92);border-color:rgba(0,0,0,.06);box-shadow:var(--shadow-sm)}
+.newcard{border:1.5px dashed #c4c9d4;background:transparent;border-radius:var(--radius);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:var(--muted);min-height:0;aspect-ratio:210/360;transition:.15s}
+.newcard:hover{border-color:var(--brand);color:var(--brand);background:var(--brand-soft)}
+.newcard .plus{width:46px;height:46px;border-radius:50%;background:var(--panel);border:1px solid var(--line);display:grid;place-items:center;box-shadow:var(--shadow-sm)}
+.newcard:hover .plus{border-color:var(--brand)}
+.newcard b{font-size:14px;font-weight:600}
+.empty{grid-column:1/-1;text-align:center;padding:70px 20px;color:var(--muted)}
+
+/* dropdown menu */
+.menu{position:absolute;z-index:50;background:var(--panel);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:6px;min-width:180px}
+.menu button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:none;border:none;padding:9px 10px;border-radius:8px;font-size:13px;color:var(--ink)}
+.menu button:hover{background:var(--panel-2)}
+.menu button.del{color:#b42318}
+.menu button.del:hover{background:#fdf3f2}
+.menu svg{width:15px;height:15px;color:var(--muted)}
+.menu button.del svg{color:#b42318}
+.menu .sep{height:1px;background:var(--line);margin:5px 4px}
+
+/* ---------- editor ---------- */
+.editbar{height:60px;background:var(--panel);border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;padding:0 16px;position:sticky;top:0;z-index:30}
+.cvname{font-weight:600;font-size:15px;border:1px solid transparent;background:transparent;padding:6px 9px;border-radius:8px;min-width:120px;max-width:280px}
+.cvname:hover{background:var(--panel-2)}
+.cvname:focus{outline:none;background:#fff;border-color:var(--brand)}
+.saveind{display:flex;align-items:center;gap:6px;color:var(--faint);font-size:12px;font-weight:500}
+.saveind .dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.saveind.saving .dot{background:#d8a93a}
+.langseg{display:inline-flex;background:var(--panel-2);border:1px solid var(--line);border-radius:9px;padding:2px}
+.langlbl{font-size:12px;color:var(--muted);font-weight:500;margin-right:2px}
+.langseg button{border:none;background:none;padding:5px 11px;border-radius:7px;font-size:12.5px;font-weight:600;color:var(--muted)}
+.langseg button.on{background:#fff;color:var(--ink);box-shadow:var(--shadow-sm)}
+
+.editmain{display:grid;grid-template-columns:minmax(380px,460px) 1fr;height:calc(100vh - 60px)}
+.formpane{overflow-y:auto;border-right:1px solid var(--line);background:var(--panel);padding:18px 18px 120px}
+.previewpane{overflow:auto;background:#dfe2e8;padding:30px;display:flex;justify-content:center;align-items:flex-start}
+.paper-scale{transform-origin:top left}
+#paperHost{display:flex;flex-direction:column;gap:22px}
+.page{width:794px;height:1123px;background:#fff;box-shadow:0 6px 22px rgba(20,30,60,.16);overflow:hidden;position:relative}
+.page>.cv-document{box-shadow:none!important;min-height:1123px}
+.pageno{position:absolute;top:8px;right:10px;font:600 10px/1 Inter,system-ui,sans-serif;color:#aeb4c2;background:rgba(255,255,255,.72);padding:3px 7px;border-radius:5px;z-index:5;pointer-events:none}
+.paper{box-shadow:var(--shadow-paper);background:#fff}
+
+/* form sections */
+.fsec{border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden;background:var(--panel)}
+.fsec>summary{list-style:none;cursor:pointer;padding:13px 14px;display:flex;align-items:center;gap:10px;font-weight:600;font-size:13.5px;user-select:none}
+.fsec>summary::-webkit-details-marker{display:none}
+.fsec>summary .chev{margin-left:auto;color:var(--faint);transition:.2s;flex:0 0 auto}
+.fsec>summary .chev svg{width:16px;height:16px;display:block}
+.fsec[open]>summary .chev{transform:rotate(90deg)}
+.fsec>summary .si{width:30px;height:30px;border-radius:8px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.fsec>summary .si svg{width:16px;height:16px}
+.fsec>summary .cnt{margin-left:6px;font-weight:500;color:var(--faint);font-size:12px}
+.fbody{padding:4px 14px 16px}
+
+.field{margin-bottom:11px}
+.field:last-child{margin-bottom:0}
+.field label{display:block;font-size:12px;font-weight:500;color:var(--muted);margin-bottom:5px}
+.inp,.ta,select.inp{width:100%;border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 11px;font-size:13px;color:var(--ink);transition:.12s}
+.inp:focus,.ta:focus,select.inp:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px var(--brand-soft)}
+.ta{resize:vertical;min-height:78px;line-height:1.5}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.chk{display:inline-flex;align-items:center;gap:7px;font-size:12.5px;color:var(--muted);cursor:pointer;margin-top:2px}
+.chk input{width:15px;height:15px;accent-color:var(--brand)}
+.hint{font-size:11.5px;color:var(--faint);margin-top:4px}
+
+.subcard{border:1px solid var(--line);border-radius:11px;padding:13px;margin-bottom:11px;background:var(--panel-2);position:relative}
+.subcard .sc-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px}
+.subcard .sc-head .t{font-size:12px;font-weight:600;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sc-tools{display:inline-flex;gap:3px;align-items:center;flex:0 0 auto}
+.sc-mv{border:1px solid var(--line);background:#fff;color:var(--muted);width:26px;height:26px;border-radius:7px;display:grid;place-items:center;padding:0}
+.sc-mv:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.sc-mv:disabled{opacity:.3}
+.sc-mv svg{width:14px;height:14px}
+.del-x{border:none;background:none;color:var(--faint);width:26px;height:26px;border-radius:7px;display:grid;place-items:center}
+.del-x:hover{color:#b42318;background:#fdecea}
+.del-x svg{width:15px;height:15px}
+.addbtn{width:100%;border:1px dashed #c8cdd8;background:#fff;color:var(--brand);border-radius:10px;padding:10px;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:7px;margin-top:2px}
+.addbtn:hover{background:var(--brand-soft);border-color:var(--brand)}
+.addbtn svg{width:15px;height:15px}
+
+/* photo */
+.photorow{display:flex;align-items:center;gap:14px;margin-bottom:13px}
+.photo-prev{width:66px;height:66px;border-radius:12px;background:var(--panel-2);border:1px solid var(--line);object-fit:cover;display:grid;place-items:center;color:var(--faint);overflow:hidden;flex:0 0 auto}
+.photo-prev img{width:100%;height:100%;object-fit:cover}
+.photo-prev svg{width:30px;height:30px}
+
+/* level select */
+.lvl{display:flex;gap:5px;align-items:center}
+.lvl .dot{width:18px;height:8px;border-radius:4px;background:#dde1e8;cursor:pointer;transition:.12s}
+.lvl .dot.on{background:var(--brand)}
+
+/* color swatches */
+.swatches{display:flex;flex-wrap:wrap;gap:8px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;transition:.12s}
+.sw:hover{transform:scale(1.12)}
+.sw.on{box-shadow:0 0 0 2px var(--brand)}
+.sw.custom{display:grid;place-items:center;background:conic-gradient(from 0deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);color:#fff;overflow:hidden;position:relative}
+.sw.custom input{position:absolute;inset:0;opacity:0;cursor:pointer}
+
+/* ---------- modal ---------- */
+.scrim{position:fixed;inset:0;background:rgba(20,25,40,.42);backdrop-filter:blur(2px);z-index:100;display:flex;align-items:center;justify-content:center;padding:24px}
+.modal{background:var(--panel);border-radius:18px;box-shadow:var(--shadow);width:100%;max-width:520px;overflow:hidden;animation:pop .18s ease}
+.modal.lg{max-width:860px}
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+.modal .m-head{padding:20px 22px 0}
+.modal .m-head h3{margin:0;font-size:18px;letter-spacing:-.3px}
+.modal .m-head p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.modal .m-body{padding:18px 22px}
+.modal .m-foot{padding:14px 22px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:10px;background:var(--panel-2)}
+
+/* template chooser */
+.tplgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px;max-height:60vh;overflow-y:auto;padding:2px}
+.tplopt{border:1px solid var(--line);border-radius:12px;overflow:hidden;cursor:pointer;background:#f1f2f5;transition:.15s;position:relative}
+.tplopt:hover{border-color:#c2c8d4;box-shadow:var(--shadow-sm)}
+.tplopt.on{border-color:var(--brand);box-shadow:0 0 0 2px var(--brand-soft)}
+.tplopt .tp{aspect-ratio:210/297;overflow:hidden;position:relative;border-bottom:1px solid var(--line)}
+.tplopt .tp .thumb-inner{position:absolute;top:0;left:0;transform-origin:top left;pointer-events:none}
+.tplopt .tl{padding:8px 10px;font-size:12.5px;font-weight:600;display:flex;align-items:center;justify-content:space-between}
+.tplopt.on .tl::after{content:'✓';color:var(--brand);font-weight:700}
+
+/* toast */
+#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:11px;font-size:13px;font-weight:500;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:200;display:flex;align-items:center;gap:9px}
+#toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+#toast svg{width:16px;height:16px}
+
+@media (max-width:880px){
+  .editmain{grid-template-columns:1fr;height:auto}
+  .formpane{border-right:none;border-bottom:1px solid var(--line);height:auto;max-height:none}
+  .previewpane{padding:18px}
+}
+.spin{width:15px;height:15px;border:2px solid rgba(255,255,255,.4);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+
+/* tip / hint */
+.tip{width:16px;height:16px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--muted);font-size:11px;font-weight:700;line-height:1;display:inline-grid;place-items:center;vertical-align:middle;margin-left:5px;padding:0}
+.tip:hover{border-color:var(--brand);color:var(--brand)}
+.tipbox{background:var(--brand-soft);border:1px solid #d8defa;color:#2f3766;font-size:12px;line-height:1.55;padding:9px 11px;border-radius:9px;margin:-2px 0 11px}
+.muted-mini{font-weight:400;color:var(--faint);font-size:11px}
+/* date field */
+.datewrap{position:relative;display:flex;gap:6px;align-items:stretch}
+.datewrap .inp{flex:1}
+.cal-btn{flex:0 0 auto;width:38px;border:1px solid var(--line);background:#fff;border-radius:9px;color:var(--muted);display:grid;place-items:center}
+.cal-btn:hover{border-color:var(--brand);color:var(--brand)}
+.cal-btn svg{width:16px;height:16px}
+.cal-hidden{position:absolute;right:0;bottom:0;width:1px;height:1px;opacity:0;border:0;padding:0;pointer-events:none}
+/* segmented toggle inside form */
+.optrow{display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--panel-2);border:1px solid var(--line);border-radius:10px;padding:9px 12px;margin-bottom:11px}
+.optrow .ot{font-size:12.5px;font-weight:500}
+.switch{position:relative;width:40px;height:23px;flex:0 0 auto}
+.switch input{opacity:0;width:0;height:0}
+.switch .sl{position:absolute;inset:0;background:#cdd2dc;border-radius:20px;transition:.18s;cursor:pointer}
+.switch .sl::before{content:'';position:absolute;width:17px;height:17px;left:3px;top:3px;background:#fff;border-radius:50%;transition:.18s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+.switch input:checked+.sl{background:var(--brand)}
+.switch input:checked+.sl::before{transform:translateX(17px)}
+/* add-section menu */
+.addmenu{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.addmenu button{display:flex;align-items:center;gap:9px;border:1px solid var(--line);background:#fff;border-radius:10px;padding:11px 12px;font-size:13px;font-weight:500;text-align:left}
+.addmenu button:hover{border-color:var(--brand);background:var(--brand-soft)}
+.addmenu button .ai{width:28px;height:28px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;flex:0 0 auto}
+.addmenu button .ai svg{width:15px;height:15px}
+.fsec.custom>summary .si{background:#eef7f1;color:#1E8E5A}
+.draghint{font-size:11px;color:var(--faint);margin:2px 2px 9px}
+.draghint svg{width:13px;height:13px;vertical-align:-2px;margin-right:2px}
+.fsec>summary .grip{cursor:grab;color:var(--faint);display:inline-flex;align-items:center;margin:0 2px 0 -2px;flex:0 0 auto;touch-action:none}
+.fsec>summary .grip svg{width:16px;height:16px}
+.fsec>summary .grip:active{cursor:grabbing}
+.fsec.dragging{opacity:.45}
+.fsec.dropbefore{box-shadow:inset 0 3px 0 var(--brand)}
+.fsec.dropafter{box-shadow:inset 0 -3px 0 var(--brand)}
+.ordbtns{display:inline-flex;gap:3px;margin-left:auto;flex:0 0 auto;align-items:center}
+.stitle{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ordnum{width:36px;height:23px;border:1px solid var(--line);border-radius:6px;text-align:center;font:600 12px Inter,system-ui,sans-serif;color:var(--ink);padding:0;background:#fff;-moz-appearance:textfield;margin-right:2px}
+.ordnum:focus{border-color:var(--brand);outline:none}
+.ordbtns button{width:23px;height:23px;border:1px solid var(--line);background:#fff;border-radius:6px;color:var(--muted);display:grid;place-items:center;padding:0}
+.ordbtns button:hover:not(:disabled){border-color:var(--brand);color:var(--brand)}
+.ordbtns button:disabled{opacity:.3;cursor:default}
+.ordbtns svg{width:13px;height:13px}
+.fsec>summary .cnt{margin-left:4px}
+</style>
+
+<style id="printcss">
+@media screen{#printRoot{display:none}}
+@media print{
+  #root,#toast,#modalHost{display:none!important}
+  #printRoot{display:block!important}
+  html,body{background:#fff!important;margin:0!important;padding:0!important}
+  @page{size:A4;margin:0}
+  #printRoot .printpage{width:210mm;height:297mm;overflow:hidden;position:relative;page-break-after:always;break-after:page}
+  #printRoot .printpage:last-child{page-break-after:auto;break-after:auto}
+  #printRoot .cv-document{width:210mm!important;min-height:297mm!important;box-shadow:none!important;margin:0!important}
+  #printRoot .cv-document,#printRoot .cv-document *{-webkit-print-color-adjust:exact!important;print-color-adjust:exact!important}
+}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<div id="printRoot"></div>
+<div id="toast"></div>
+<div id="modalHost"></div>
+<style>
+/* ============ CV DOCUMENT BASE ============ */
+.cv-document{width:794px;min-height:1123px;background:#fff;color:#1b1b1b;position:relative;font-size:13px;line-height:1.5}
+.cv-footer{position:absolute;left:0;right:0;bottom:0;height:42px;box-sizing:border-box;display:flex;align-items:center;gap:14px;border-top:1px solid rgba(0,0,0,.10);font-family:'Inter',system-ui,sans-serif;font-size:9px;color:#9aa1ab;letter-spacing:.1px}
+.cv-footer .ft-text{flex:1;text-align:center;line-height:1.3}
+.cv-footer .ft-num{flex:0 0 auto;font-weight:700;color:#7d8590}
+.tpl-oxford .cv-footer{padding:0 64px}
+.tpl-harvard .cv-footer{padding:0 60px}
+.tpl-minimal .cv-footer{padding:0 70px}
+.tpl-modern .cv-footer{padding:0 48px}
+.tpl-berkeley .cv-footer{padding:0 46px}
+.tpl-cambridge .cv-footer{left:262px;padding:0 38px}
+.tpl-creative .cv-footer{left:248px;padding:0 36px}
+.tpl-banner .cv-footer{padding:0 46px}
+.tpl-timeline .cv-footer{left:240px;padding:0 36px}
+.tpl-badge .cv-footer{padding:0 46px}
+.cv-document *{box-sizing:border-box}
+.cv-document p{margin:0}
+.avoid-break{page-break-inside:avoid;break-inside:avoid}
+.cv-document .entry{margin-bottom:11px}
+.cv-document .e-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.cv-document .e-title{font-weight:600}
+.cv-document .e-sub{color:#555}
+.cv-document .e-date{font-size:11.5px;color:#666;white-space:nowrap;flex:0 0 auto}
+.cv-document .e-desc{margin-top:3px;font-size:12.5px;color:#333;white-space:pre-line}
+.cv-document .gpa{font-size:11.5px;color:#777}
+.cv-document .sk{margin-bottom:7px}
+.cv-document .sk-name{display:block;font-size:12px;margin-bottom:3px}
+.cv-document .sk-bar{display:block;height:5px;border-radius:3px;background:#e3e6ec;overflow:hidden}
+.cv-document .sk-bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.cv-document .chips{display:flex;flex-wrap:wrap;gap:6px}
+.cv-document .chip{font-size:11.5px;background:#f0f1f4;color:#444;padding:3px 10px;border-radius:20px}
+.cv-document .lead{font-size:12.5px;color:#333;white-space:pre-line}
+
+/* ---- OXFORD ---- */
+.tpl-oxford{font-family:'EB Garamond',Georgia,serif;padding:62px 64px 54px;color:#1c1c1c}
+.tpl-oxford .ox-photo{width:84px;height:84px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 14px;border:1px solid #ddd}
+.tpl-oxford .ox-name{font-size:33px;text-align:center;letter-spacing:1.5px;font-weight:600;line-height:1.1}
+.tpl-oxford .ox-title{text-align:center;font-style:italic;color:#555;margin-top:5px;font-size:15px}
+.tpl-oxford .ox-contact{text-align:center;font-size:12.5px;color:#333;margin-top:12px;border-top:1px solid var(--accent);border-bottom:1px solid var(--accent);padding:7px 0;display:flex;justify-content:center;gap:7px 16px;flex-wrap:wrap}
+.tpl-oxford .h{font-size:13px;letter-spacing:2.5px;text-transform:uppercase;color:var(--accent);font-weight:600;border-bottom:1px solid #dcdcdc;padding-bottom:3px;margin:22px 0 10px}
+.tpl-oxford .e-title{font-weight:600}
+.tpl-oxford .e-sub{font-style:italic;color:#444}
+.tpl-oxford .lead{font-size:14px;line-height:1.55;color:#2a2a2a}
+.tpl-oxford .e-desc{font-size:13.5px}
+.tpl-oxford .chip{background:transparent;border:1px solid var(--accent);color:var(--accent)}
+
+/* ---- HARVARD ---- */
+.tpl-harvard{font-family:'Source Serif 4',Georgia,serif;padding:56px 60px 50px;color:#222}
+.tpl-harvard .hv-top{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+.tpl-harvard .hv-name{font-size:29px;font-weight:700;letter-spacing:.3px;line-height:1.05}
+.tpl-harvard .hv-title{font-size:14px;color:var(--accent);font-weight:600;margin-top:3px}
+.tpl-harvard .hv-photo{width:80px;height:80px;border-radius:6px;object-fit:cover;flex:0 0 auto}
+.tpl-harvard .hv-contact{font-size:12px;color:#444;margin-top:9px;display:flex;flex-wrap:wrap;gap:4px 0}
+.tpl-harvard .hv-contact span:not(:last-child)::after{content:'•';margin:0 9px;color:#bbb}
+.tpl-harvard .h{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.8px;border-bottom:1.5px solid #222;padding-bottom:3px;margin:20px 0 9px}
+.tpl-harvard .e-sub{font-style:italic}
+
+/* ---- CAMBRIDGE (sidebar) ---- */
+.tpl-cambridge{display:flex;font-family:'Inter',system-ui,sans-serif;color:#2a2f39}
+.tpl-cambridge .cb-side{width:262px;flex:0 0 262px;background:var(--accent);color:#fff;padding:38px 26px}
+.tpl-cambridge .cb-main{flex:1;padding:42px 38px 40px}
+.tpl-cambridge .cb-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 22px;border:3px solid rgba(255,255,255,.55)}
+.tpl-cambridge .cb-side .sh{font-size:12px;text-transform:uppercase;letter-spacing:2px;font-weight:700;opacity:.95;margin:22px 0 9px;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:5px}
+.tpl-cambridge .cb-side .sh:first-child{margin-top:0}
+.tpl-cambridge .cb-ci{font-size:12px;display:flex;gap:8px;align-items:flex-start;margin-bottom:8px;word-break:break-word;line-height:1.4}
+.tpl-cambridge .cb-ci svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px;opacity:.9}
+.tpl-cambridge .cb-side .sk-name{color:#fff}
+.tpl-cambridge .cb-side .sk-bar{background:rgba(255,255,255,.28)}
+.tpl-cambridge .cb-side .sk-bar i{background:#fff}
+.tpl-cambridge .cb-side .chip{background:rgba(255,255,255,.18);color:#fff}
+.tpl-cambridge .cb-name{font-size:30px;font-weight:700;letter-spacing:-.3px;line-height:1.08;color:#222}
+.tpl-cambridge .cb-title{font-size:15px;color:var(--accent);font-weight:600;margin-top:3px}
+.tpl-cambridge .h{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;color:var(--accent);margin:22px 0 10px;display:flex;align-items:center;gap:9px}
+.tpl-cambridge .h::after{content:'';flex:1;height:1px;background:#e6e8ee}
+.tpl-cambridge .cb-main .flowwrap>.blk:first-child>.h{margin-top:20px}
+
+/* ---- MODERN ---- */
+.tpl-modern{font-family:'Archivo',system-ui,sans-serif;color:#2a2f3a}
+.tpl-modern .md-head{background:var(--accent);color:#fff;padding:38px 48px;display:flex;align-items:center;gap:24px}
+.tpl-modern .md-photo{width:92px;height:92px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,.5);flex:0 0 auto}
+.tpl-modern .md-name{font-size:31px;font-weight:800;letter-spacing:.3px;line-height:1.05}
+.tpl-modern .md-title{font-weight:500;opacity:.95;margin-top:3px;font-size:15px}
+.tpl-modern .md-contact{display:flex;flex-wrap:wrap;gap:7px 18px;margin-top:11px;font-size:12px}
+.tpl-modern .md-contact span{display:inline-flex;align-items:center;gap:6px;opacity:.97}
+.tpl-modern .md-contact svg{width:13px;height:13px}
+.tpl-modern .md-body{padding:30px 48px 40px}
+.tpl-modern .h{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--accent);margin:22px 0 11px}
+.tpl-modern .flowwrap>.blk:first-child>.h{margin-top:0}
+.tpl-modern .h::before{content:'';width:20px;height:3px;border-radius:2px;background:var(--accent);flex:0 0 auto}
+.tpl-modern .md-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 30px}
+
+/* ---- MINIMAL ---- */
+.tpl-minimal{font-family:'Inter',system-ui,sans-serif;padding:74px 70px;color:#262626}
+.tpl-minimal .mn-name{font-size:32px;font-weight:300;letter-spacing:.3px;line-height:1.05}
+.tpl-minimal .mn-title{color:#777;margin-top:6px;font-weight:400;font-size:15px}
+.tpl-minimal .mn-contact{color:#888;font-size:12px;margin-top:14px;display:flex;flex-wrap:wrap;gap:6px 18px;padding-bottom:22px;border-bottom:1px solid #eee}
+.tpl-minimal .sec{display:grid;grid-template-columns:128px 1fr;gap:20px;padding:22px 0;border-bottom:1px solid #f0f0f0}
+.tpl-minimal .sec:last-child{border-bottom:none}
+.tpl-minimal .h{font-size:11px;text-transform:uppercase;letter-spacing:2.5px;color:#aaa;font-weight:500;padding-top:3px}
+.tpl-minimal .e-title{font-weight:600}
+.tpl-minimal .e-sub{color:#888}
+.tpl-minimal .e-date{color:#aaa}
+.tpl-minimal .sk-bar{background:#eee}
+.tpl-minimal .chip{background:#f4f4f4}
+
+/* ---- BERKELEY ---- */
+.tpl-berkeley{font-family:'Inter',system-ui,sans-serif;color:#23272e}
+.tpl-berkeley .bk-head{padding:44px 46px 22px;border-bottom:4px solid var(--accent);display:flex;justify-content:space-between;align-items:flex-end;gap:18px}
+.tpl-berkeley .bk-name{font-size:33px;font-weight:800;color:var(--accent);letter-spacing:.2px;line-height:1.04}
+.tpl-berkeley .bk-title{font-size:15px;color:#555;margin-top:3px;font-weight:600}
+.tpl-berkeley .bk-contact{margin-top:11px;display:flex;flex-wrap:wrap;gap:6px 16px;font-size:12px;color:#444}
+.tpl-berkeley .bk-contact span{display:inline-flex;align-items:center;gap:6px}
+.tpl-berkeley .bk-contact svg{width:13px;height:13px;color:var(--accent)}
+.tpl-berkeley .bk-photo{width:86px;height:86px;border-radius:10px;object-fit:cover;flex:0 0 auto}
+.tpl-berkeley .bk-body{display:flex}
+.tpl-berkeley .bk-main{flex:1;padding:24px 26px 40px 46px}
+.tpl-berkeley .bk-side{width:248px;flex:0 0 248px;padding:24px 38px 40px 26px;background:#f5f6f8}
+.tpl-berkeley .h{font-size:12.5px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;color:var(--accent);margin:20px 0 10px}
+.tpl-berkeley .bk-main .flowwrap>.blk:first-child>.h,.tpl-berkeley .bk-side>.blk:first-child>.h{margin-top:0}
+
+/* ---- CREATIVE ---- */
+.tpl-creative{display:flex;font-family:'Archivo',system-ui,sans-serif;color:#2b2f38}
+.tpl-creative .cr-side{width:248px;flex:0 0 248px;background:var(--accent);color:#fff;padding:0 26px 34px;text-align:center}
+.tpl-creative .cr-photowrap{margin:0 -26px 18px;background:rgba(0,0,0,.12);padding:34px 26px 22px}
+.tpl-creative .cr-photo{width:132px;height:132px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.55);margin:0 auto}
+.tpl-creative .cr-noPhoto{padding-top:38px}
+.tpl-creative .cr-name{font-size:24px;font-weight:800;line-height:1.12;letter-spacing:.2px}
+.tpl-creative .cr-title{font-size:13px;opacity:.95;margin-top:5px;font-weight:500}
+.tpl-creative .cr-side .sh{font-size:11.5px;text-transform:uppercase;letter-spacing:2px;font-weight:700;margin:22px 0 9px;text-align:left;opacity:.96}
+.tpl-creative .cr-ci{font-size:11.5px;display:flex;gap:8px;align-items:flex-start;margin-bottom:7px;text-align:left;word-break:break-word;line-height:1.4}
+.tpl-creative .cr-ci svg{width:12px;height:12px;flex:0 0 auto;margin-top:2px;opacity:.9}
+.tpl-creative .cr-side .sk-name,.tpl-creative .cr-side .sh{color:#fff}
+.tpl-creative .cr-side .sk{text-align:left}
+.tpl-creative .cr-side .sk-bar{background:rgba(255,255,255,.3)}
+.tpl-creative .cr-side .sk-bar i{background:#fff}
+.tpl-creative .cr-side .chips{justify-content:flex-start}
+.tpl-creative .cr-side .chip{background:rgba(255,255,255,.2);color:#fff}
+.tpl-creative .cr-main{flex:1;padding:40px 36px 40px}
+.tpl-creative .h{font-size:13.5px;text-transform:uppercase;letter-spacing:1.4px;font-weight:800;color:var(--accent);margin:24px 0 11px;display:flex;align-items:center;gap:10px}
+.tpl-creative .flowwrap>.blk:first-child>.h{margin-top:0}
+.tpl-creative .h::before{content:'';width:9px;height:9px;border-radius:50%;background:var(--accent);flex:0 0 auto;display:inline-block}
+
+/* ---- BANDROL (banner) ---- */
+.tpl-banner{font-family:'Inter',system-ui,sans-serif;color:#2b2f38}
+.tpl-banner .bn-head{background:var(--accent);color:#fff;padding:32px 46px;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.tpl-banner .bn-name{font-size:31px;font-weight:800;letter-spacing:.3px;line-height:1.05}
+.tpl-banner .bn-title{font-size:14.5px;font-weight:600;opacity:.95;margin-top:6px;border-top:2px solid rgba(255,255,255,.55);display:inline-block;padding-top:5px}
+.tpl-banner .bn-photo{width:90px;height:90px;border-radius:8px;object-fit:cover;flex:0 0 auto;border:3px solid rgba(255,255,255,.6)}
+.tpl-banner .bn-summary{padding:18px 46px 0;font-size:12.5px;line-height:1.6;color:#333}
+.tpl-banner .bn-body{display:flex;padding:18px 46px 40px}
+.tpl-banner .bn-main{flex:1;padding-right:28px}
+.tpl-banner .bn-side{width:212px;flex:0 0 212px;padding-left:24px;border-left:1px solid #e4e7ee}
+.tpl-banner .h{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;color:var(--accent);border-bottom:1px solid #e0e3ea;padding-bottom:4px;margin:0 0 9px}
+.tpl-banner .blk{margin-bottom:15px}
+.tpl-banner .bn-main .flowwrap>.blk:first-child>.h{margin-top:0}
+.tpl-banner .bn-side .sh{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--accent);margin:18px 0 8px}
+.tpl-banner .bn-side>.sh:first-child{margin-top:0}
+.tpl-banner .bn-ci{display:flex;gap:7px;align-items:flex-start;font-size:11.5px;color:#444;margin-bottom:7px;line-height:1.35;word-break:break-word}
+.tpl-banner .bn-ci svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px;color:var(--accent)}
+
+/* ---- ZAMAN ÇİZGİSİ (timeline) ---- */
+.tpl-timeline{display:flex;font-family:'Inter',system-ui,sans-serif;color:#2a2f39}
+.tpl-timeline .tl-side{width:240px;flex:0 0 240px;background:var(--accent);color:#fff;padding:34px 24px}
+.tpl-timeline .tl-photo{width:104px;height:104px;border-radius:50%;object-fit:cover;display:block;margin:0 auto 18px;border:4px solid rgba(255,255,255,.35)}
+.tpl-timeline .tl-side .sh{font-size:14px;font-weight:700;letter-spacing:.4px;margin:20px 0 10px;border-bottom:1px solid rgba(255,255,255,.35);padding-bottom:5px}
+.tpl-timeline .tl-side>.sh:first-child{margin-top:0}
+.tpl-timeline .tl-ci{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;margin-bottom:8px;line-height:1.4;word-break:break-word}
+.tpl-timeline .tl-ci svg{width:13px;height:13px;flex:0 0 auto;margin-top:2px;opacity:.9}
+.tpl-timeline .tl-side .sk-name{color:#fff;font-size:11.5px}
+.tpl-timeline .tl-side .sk-bar{background:rgba(255,255,255,.3)}
+.tpl-timeline .tl-side .sk-bar i{background:#fff}
+.tpl-timeline .tl-side .chip{background:rgba(255,255,255,.18);color:#fff}
+.tpl-timeline .tl-main{flex:1;padding:36px 40px 40px}
+.tpl-timeline .tl-name{font-size:33px;font-weight:300;letter-spacing:.5px;line-height:1.05;color:#333}
+.tpl-timeline .tl-title{font-size:14px;color:#777;margin-top:4px}
+.tpl-timeline .tl-track{position:relative;margin-top:16px;padding-left:34px}
+.tpl-timeline .tl-track::before{content:'';position:absolute;left:11px;top:6px;bottom:6px;width:2px;background:#e1e4ea}
+.tpl-timeline .tl-item{position:relative;margin-bottom:16px}
+.tpl-timeline .tl-head{margin-bottom:8px}
+.tpl-timeline .tl-node{position:absolute;left:-34px;top:-1px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 0 0 3px #fff}
+.tpl-timeline .tl-node svg{width:13px;height:13px}
+.tpl-timeline .tl-ht{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.5px;color:#fff;background:var(--accent);padding:3px 12px;border-radius:5px}
+
+/* ---- ROZET (badge) ---- */
+.tpl-badge{font-family:'Inter',system-ui,sans-serif;color:#2a2f39;padding-bottom:18px}
+.tpl-badge .bd-band{background:var(--accent);color:#fff;padding:30px 46px;display:flex;align-items:center;gap:22px}
+.tpl-badge .bd-photo{width:94px;height:94px;border-radius:50%;object-fit:cover;border:4px solid rgba(255,255,255,.5);flex:0 0 auto}
+.tpl-badge .bd-name{font-size:27px;font-weight:800;letter-spacing:.4px;line-height:1.1}
+.tpl-badge .bd-title{font-size:14px;opacity:.93;margin-top:4px}
+.tpl-badge .bd-contact{display:flex;flex-wrap:wrap;gap:7px 22px;padding:13px 46px;border-bottom:1px solid #e6e9ef}
+.tpl-badge .bd-contact span{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#444}
+.tpl-badge .bd-contact svg{width:13px;height:13px;color:var(--accent);flex:0 0 auto}
+.tpl-badge .flowwrap{padding:10px 46px 0}
+.tpl-badge .bd-sec{margin-bottom:13px}
+.tpl-badge .h{display:flex;align-items:center;gap:11px;font-size:14px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;color:var(--accent);margin:14px 0 9px}
+.tpl-badge .bd-ic{width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:0 0 auto}
+.tpl-badge .bd-ic svg{width:16px;height:16px}
+.tpl-badge .bd-ht{flex:1;border-bottom:2px solid #e6e9ef;padding-bottom:5px}
+.tpl-badge .flowwrap>.blk:first-child>.h{margin-top:0}
+</style>
+<script>
+/* ============================================================
+   CV ATÖLYESİ — tek dosya uygulama
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s);
+const root = $('#root');
+
+/* ---------- icons ---------- */
+const I = {
+  user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M5 21c0-4 3-6 7-6s7 2 7 6"/></svg>',
+  doc:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>',
+  brief:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>',
+  cap:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 4 2 9l10 5 10-5-10-5Z"/><path d="M6 11v5c0 1 3 3 6 3s6-2 6-3v-5"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 2.6 5.3 5.9.9-4.2 4.1 1 5.8L12 17l-5.3 2.8 1-5.8L3.5 9.2l5.9-.9L12 3Z"/></svg>',
+  globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18"/></svg>',
+  award:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="9" r="6"/><path d="m9 14-1.5 7L12 18l4.5 3L15 14"/></svg>',
+  heart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10Z"/></svg>',
+  quote:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 7h4v6c0 2-1.5 3.5-4 4M14 7h4v6c0 2-1.5 3.5-4 4"/></svg>',
+  layers:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 13 9 5 9-5"/></svg>',
+  spark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v6m0 6v6m9-9h-6M9 12H3m13.5-5.5-3 3m-3 3-3 3m12 0-3-3m-3-3-3-3"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>',
+  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 15l6-6 6 6"/></svg>',
+  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>',
+  grip:'<svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="9" cy="6" r="1.6"/><circle cx="15" cy="6" r="1.6"/><circle cx="9" cy="12" r="1.6"/><circle cx="15" cy="12" r="1.6"/><circle cx="9" cy="18" r="1.6"/><circle cx="15" cy="18" r="1.6"/></svg>',
+  trash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></svg>',
+  copy:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h8"/></svg>',
+  edit:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20h4L19 9l-4-4L4 16v4Z"/><path d="m13 6 4 4"/></svg>',
+  download:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v12m0 0 4-4m-4 4-4-4M5 21h14"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 18l-6-6 6-6"/></svg>',
+  dots:'<svg viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></svg>',
+  palette:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3a9 9 0 1 0 0 18c1 0 1.5-.8 1.5-1.6 0-1 .8-1.4 1.5-1.4H17a4 4 0 0 0 4-4c0-5-4-7-9-7Z"/><circle cx="7.5" cy="11" r="1"/><circle cx="12" cy="8" r="1"/><circle cx="16" cy="10" r="1"/></svg>',
+  check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 12l5 5L20 6"/></svg>',
+  mail:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
+  phone:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z"/></svg>',
+  pin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+  link:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10 13a5 5 0 0 0 7 0l2-2a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-2 2a5 5 0 0 0 7 7l1-1"/></svg>',
+  inB:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 10v7M7 7v.01M11 17v-4a2 2 0 0 1 4 0v4M11 17v-7"/></svg>',
+  cal:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 9h18M8 3v4M16 3v4"/></svg>',
+  flag:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 21V4h14l-3 4 3 4H5"/></svg>',
+};
+
+/* ---------- labels (CV içi başlıklar) ---------- */
+const LBL = {
+  tr:{profile:'Profil',experience:'İş Deneyimi',education:'Eğitim',skills:'Beceriler',languages:'Diller',certificates:'Sertifikalar',projects:'Projeler',interests:'İlgi Alanları',references:'Referanslar',contact:'İletişim',present:'Halen',born:'D.',driving:'Ehliyet',nat:'Uyruk'},
+  en:{profile:'Profile',experience:'Experience',education:'Education',skills:'Skills',languages:'Languages',certificates:'Certificates',projects:'Projects',interests:'Interests',references:'References',contact:'Contact',present:'Present',born:'b.',driving:'Driving lic.',nat:'Nationality'}
+};
+
+/* ---------- şablon meta ---------- */
+const TEMPLATES = {
+  oxford:   {name:'Klasik',    accent:'#0A2A4A', photo:'opt'},
+  harvard:  {name:'Akademik',  accent:'#9B1B30', photo:'opt'},
+  cambridge:{name:'Panel',     accent:'#1F5C6E', photo:'opt'},
+  modern:   {name:'Modern',    accent:'#2563EB', photo:'opt'},
+  minimal:  {name:'Sade',      accent:'#3F3F46', photo:'no'},
+  berkeley: {name:'Kurumsal',  accent:'#1D3C6E', photo:'opt'},
+  creative: {name:'Yaratıcı',  accent:'#C0492F', photo:'opt'},
+  banner:   {name:'Bandrol',   accent:'#4F5D75', photo:'opt'},
+  timeline: {name:'Zaman Çizgisi', accent:'#2C8C7E', photo:'opt'},
+  badge:    {name:'Rozet',     accent:'#1C8FB0', photo:'opt'},
+};
+const TPL_ORDER = ['oxford','harvard','cambridge','modern','minimal','berkeley','creative','banner','timeline','badge'];
+const SWATCHES = ['#0A2A4A','#9B1B30','#1F5C6E','#2563EB','#0F766E','#1D3C6E','#6D28D9','#C0492F','#1F2937','#B45309','#0E7490','#9D174D'];
+
+/* ---------- helpers ---------- */
+const uid = ()=> 'cv_'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const esc = s => (s==null?'':String(s)).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fullName = p => [p.firstName,p.lastName].filter(Boolean).join(' ');
+function dateRange(a,b,cur,L){const e=cur?L.present:(b||'').trim();a=(a||'').trim();if(!a&&!e)return '';return esc(a)+((a&&e)?' – ':'')+esc(e);}
+function fmtDate(ts){const d=new Date(ts);const dd=String(d.getDate()).padStart(2,'0');const mo=['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'][d.getMonth()];return dd+' '+mo+' '+d.getFullYear();}
+const any = (s)=> s && String(s).trim().length>0;
+const hasList = a => Array.isArray(a) && a.length>0;
+
+/* ---------- storage ---------- */
+const mem = {}; // son çare (oturum içi)
+const Store = {
+  mode: (function(){
+    if(typeof window!=='undefined' && window.storage && typeof window.storage.get==='function') return 'api';
+    try{ const t='__cvtest__'; window.localStorage.setItem(t,'1'); window.localStorage.removeItem(t); return 'local'; }catch(e){ return 'mem'; }
+  })(),
+  _lk(k){ return 'cvatolye:'+k; },
+  async get(k){
+    if(this.mode==='api'){ try{const r=await window.storage.get(k); return r?r.value:null;}catch(e){return this._lget(k);} }
+    if(this.mode==='local'){ return this._lget(k); }
+    return mem[k]!==undefined?mem[k]:null;
+  },
+  _lget(k){ try{const v=window.localStorage.getItem(this._lk(k)); return v===null?(mem[k]!==undefined?mem[k]:null):v;}catch(e){return mem[k]!==undefined?mem[k]:null;} },
+  async set(k,v){
+    mem[k]=v; // her zaman bellekte de tut
+    if(this.mode==='api'){ try{await window.storage.set(k,v);}catch(e){} return; }
+    if(this.mode==='local'){ try{window.localStorage.setItem(this._lk(k),v);}catch(e){} return; }
+  },
+  async del(k){
+    delete mem[k];
+    if(this.mode==='api'){ try{await window.storage.delete(k);}catch(e){} return; }
+    if(this.mode==='local'){ try{window.localStorage.removeItem(this._lk(k));}catch(e){} return; }
+  },
+};
+
+let DB = { index: [] };   // index: [{id,name,template,accent,lang,updatedAt}]
+let cvCache = {};         // id -> full cv
+let current = null;       // editing cv
+let saveTimer=null, prevTimer=null;
+
+/* ---------- sample (boş şablon önizlemesi için) ---------- */
+const SAMPLE = {
+  personal:{firstName:'Elif',lastName:'Yılmaz',title:'Kıdemli Ürün Tasarımcısı',photo:null,email:'elif.yilmaz@eposta.com',phone:'+90 532 000 00 00',city:'İstanbul, Türkiye',address:'',birthDate:'1994',nationality:'T.C.',maritalStatus:'',license:'B sınıfı',website:'elifyilmaz.design',linkedin:'in/elifyilmaz'},
+  summary:'Kullanıcı odaklı dijital ürünler tasarlayan, 7 yıllık deneyime sahip bir tasarımcıyım. Karmaşık problemleri sade ve ölçeklenebilir arayüzlere dönüştürmeye, ekipler arası iş birliğine ve veriye dayalı kararlara önem veririm.',
+  experience:[
+    {company:'Nova Teknoloji',position:'Kıdemli Ürün Tasarımcısı',city:'İstanbul',start:'2021',end:'',current:true,description:'• Mobil uygulamanın yeniden tasarımıyla kullanıcı bağlılığını %38 artırdım.\n• 4 kişilik tasarım ekibine mentorluk yaptım ve tasarım sistemini kurdum.'},
+    {company:'Piksel Stüdyo',position:'Ürün Tasarımcısı',city:'Ankara',start:'2018',end:'2021',current:false,description:'• 20+ web ve mobil proje için arayüz ve kullanıcı deneyimi tasarladım.'}
+  ],
+  education:[
+    {school:'Orta Doğu Teknik Üniversitesi',degree:'Lisans',field:'Endüstri Ürünleri Tasarımı',start:'2013',end:'2017',gpa:'3.6',description:''}
+  ],
+  skills:[{name:'Figma',level:5},{name:'Tasarım Sistemleri',level:5},{name:'Kullanıcı Araştırması',level:4},{name:'Prototipleme',level:4},{name:'HTML & CSS',level:3}],
+  languages:[{name:'Türkçe',level:5},{name:'İngilizce',level:4},{name:'Almanca',level:2}],
+  certificates:[{name:'Google UX Design',issuer:'Coursera',year:'2022',description:'6 kurslu profesyonel sertifika programı.'}],
+  projects:[{name:'Atlas Tasarım Sistemi',description:'Açık kaynaklı bir bileşen kütüphanesi.',link:'github.com/atlas'}],
+  references:[{name:'Dr. Ayşe Kaya',title:'Tasarım Direktörü',org:'Nova Teknoloji',phone:'+90 532 000 0000',email:'ayse.kaya@eposta.com'}],
+  hobbies:'Analog fotoğrafçılık, dağ yürüyüşü, seramik, satranç'
+};
+function blankData(){return {personal:{firstName:'',lastName:'',title:'',photo:null,email:'',phone:'',city:'',address:'',birthDate:'',nationality:'',maritalStatus:'',license:'',website:'',linkedin:''},summary:'',experience:[],education:[],skills:[],languages:[],certificates:[],projects:[],references:[],hobbies:'',custom:[]};}
+function isEmptyData(d){if(!d)return true;const p=d.personal||{};const filled=fullName(p)||d.summary||hasList(d.experience)||hasList(d.education)||hasList(d.skills);return !filled;}
+
+/* ============================================================
+   RENDER ENGINE — CV belgesi HTML üretimi
+   ============================================================ */
+function levelToPct(l){return Math.max(0,Math.min(5,l||3))/5*100;}
+
+// ortak parça üreticiler
+function expEntries(d,L){return d.experience.filter(e=>any(e.position)||any(e.company)).map(e=>`
+  <div class="entry avoid-break">
+    <div class="e-top"><div><span class="e-title">${esc(e.position)}</span>${any(e.company)?` <span class="e-sub">· ${esc(e.company)}${any(e.city)?', '+esc(e.city):''}</span>`:''}</div><div class="e-date">${dateRange(e.start,e.end,e.current,L)}</div></div>
+    ${any(e.description)?`<div class="e-desc">${esc(e.description)}</div>`:''}
+  </div>`).join('');}
+function eduEntries(d,L){return d.education.filter(e=>any(e.school)||any(e.field)).map(e=>`
+  <div class="entry avoid-break">
+    <div class="e-top"><div><span class="e-title">${esc(e.field||e.degree)}</span>${any(e.school)?` <span class="e-sub">· ${esc(e.school)}</span>`:''}</div><div class="e-date">${dateRange(e.start,e.end,false,L)}</div></div>
+    <div>${any(e.degree)&&any(e.field)?`<span class="e-sub" style="font-size:12px">${esc(e.degree)}</span>`:''}${any(e.gpa)?` <span class="gpa">· ${L.gpa||'Ort.'} ${esc(e.gpa)}</span>`:''}</div>
+    ${any(e.description)?`<div class="e-desc">${esc(e.description)}</div>`:''}
+  </div>`).join('');}
+function skillBars(d){return d.skills.filter(s=>any(s.name)).map(s=>`<div class="sk avoid-break"><span class="sk-name">${esc(s.name)}</span><span class="sk-bar"><i style="width:${levelToPct(s.level)}%"></i></span></div>`).join('');}
+function langBars(d){return d.languages.filter(s=>any(s.name)).map(s=>`<div class="sk avoid-break"><span class="sk-name">${esc(s.name)}</span><span class="sk-bar"><i style="width:${levelToPct(s.level)}%"></i></span></div>`).join('');}
+function skillChips(d){return `<div class="chips">${d.skills.filter(s=>any(s.name)).map(s=>`<span class="chip">${esc(s.name)}</span>`).join('')}</div>`;}
+function langLine(d){return `<div class="chips">${d.languages.filter(s=>any(s.name)).map(s=>`<span class="chip">${esc(s.name)}</span>`).join('')}</div>`;}
+function certList(d,cls){return d.certificates.filter(c=>any(c.name)).map(c=>`<div class="entry avoid-break"><div class="e-top"><span class="e-title" style="font-size:12.5px">${esc(c.name)}</span>${any(c.year)?`<span class="e-date">${esc(c.year)}</span>`:''}</div>${any(c.issuer)?`<div class="e-sub" style="font-size:12px">${esc(c.issuer)}</div>`:''}${any(c.description)?`<div class="e-desc">${esc(c.description)}</div>`:''}</div>`).join('');}
+function projEntries(d){return d.projects.filter(p=>any(p.name)).map(p=>`<div class="entry avoid-break"><div class="e-title">${esc(p.name)}${any(p.link)?` <span class="e-sub" style="font-weight:400;font-size:11.5px">· ${esc(p.link)}</span>`:''}</div>${any(p.description)?`<div class="e-desc">${esc(p.description)}</div>`:''}</div>`).join('');}
+function refEntries(d){return d.references.filter(r=>any(r.name)).map(r=>{
+  const sub=[r.title,r.org].filter(any).map(esc).join(' · ');
+  const con=[r.phone,r.email].filter(any).map(esc).join('  ·  ');
+  return `<div class="entry avoid-break"><div class="e-title" style="font-size:12.5px">${esc(r.name)}</div>${sub?`<div class="e-sub" style="font-size:12px">${sub}</div>`:''}${con?`<div class="e-desc" style="margin-top:1px">${con}</div>`:''}</div>`;
+}).join('');}
+function interestsChips(d){const items=(d.hobbies||'').split(/[,\n]/).map(s=>s.trim()).filter(Boolean);return items.length?`<div class="chips">${items.map(h=>`<span class="chip">${esc(h)}</span>`).join('')}</div>`:'';}
+function interestsText(d){return any(d.hobbies)?`<div class="lead">${esc(d.hobbies)}</div>`:'';}
+
+function contactInline(p){const parts=[p.email,p.phone,p.city,p.website,p.linkedin].filter(any);return parts.map(x=>`<span>${esc(x)}</span>`).join('');}
+function contactStacked(p,wrapClass,extra){
+  const items=[['mail',p.email],['phone',p.phone],['pin',p.city],['globe',p.website],['inB',p.linkedin]].filter(x=>any(x[1]));
+  let extraItems=[];
+  if(extra){ if(any(p.birthDate))extraItems.push(['cal',p.birthDate]); if(any(p.nationality))extraItems.push(['flag',p.nationality]); if(any(p.license))extraItems.push(['brief',p.license]); }
+  return [...items,...extraItems].map(x=>`<div class="${wrapClass}">${I[x[0]]}<span>${esc(x[1])}</span></div>`).join('');
+}
+
+function sec(cond,html){return cond?html:'';}
+
+/* render context (skill/lang bar tercihi) */
+let RC={skillBars:true,langBars:true};
+function skillsBlock(d){return RC.skillBars?skillBars(d):skillChips(d);}
+function langsBlock(d){return RC.langBars?langBars(d):langLine(d);}
+
+/* özel bölümler */
+function customHas(s){if(s.layout==='text')return any(s.text);return (s.items||[]).some(it=>any(it.title)||any(it.sub)||any(it.desc));}
+function customBody(s){if(s.layout==='text')return `<div class="lead">${esc(s.text)}</div>`;
+  return (s.items||[]).filter(it=>any(it.title)||any(it.sub)||any(it.desc)).map(it=>`<div class="entry avoid-break"><div class="e-top"><div><span class="e-title">${esc(it.title)}</span>${any(it.sub)?` <span class="e-sub">· ${esc(it.sub)}</span>`:''}</div>${any(it.date)?`<div class="e-date">${esc(it.date)}</div>`:''}</div>${any(it.desc)?`<div class="e-desc">${esc(it.desc)}</div>`:''}</div>`).join('');}
+/* bölüm kaydı (sıralanabilir) */
+const SECMETA={
+  summary:{lab:'profile',has:d=>any(d.summary),body:(d,L)=>`<div class="lead">${esc(d.summary)}</div>`},
+  experience:{lab:'experience',has:d=>d.experience.some(e=>any(e.position)),body:(d,L)=>expEntries(d,L)},
+  education:{lab:'education',has:d=>d.education.some(e=>any(e.school)||any(e.field)),body:(d,L)=>eduEntries(d,L)},
+  skills:{lab:'skills',has:d=>d.skills.some(s=>any(s.name)),body:d=>skillsBlock(d)},
+  languages:{lab:'languages',has:d=>d.languages.some(s=>any(s.name)),body:d=>langsBlock(d)},
+  certificates:{lab:'certificates',has:d=>d.certificates.some(s=>any(s.name)),body:d=>certList(d)},
+  projects:{lab:'projects',has:d=>d.projects.some(s=>any(s.name)),body:d=>projEntries(d)},
+  interests:{lab:'interests',has:d=>any(d.hobbies),text:d=>interestsText(d),chips:d=>interestsChips(d)},
+  references:{lab:'references',has:d=>d.references.some(s=>any(s.name)),body:d=>refEntries(d)}
+};
+const ORDER_DEFAULT=['summary','experience','education','skills','languages','certificates','projects','interests','references'];
+const SEC_ICON={summary:'quote',experience:'brief',education:'cap',skills:'star',languages:'globe',certificates:'award',projects:'layers',interests:'heart',references:'dots'};
+
+function pickedBlocks(d,L,order,opt){
+  const wrap=opt.wrap, only=opt.only, exclude=opt.exclude, chips=!!opt.chips; const out=[];
+  for(const key of (order&&order.length?order:ORDER_DEFAULT)){
+    if(key.indexOf('custom:')===0){
+      if(only)continue;
+      const s=(d.custom||[]).find(c=>c.id===key.slice(7));
+      if(s&&customHas(s)) out.push(wrap(esc(s.title),customBody(s),I[s.icon]||I.plus));
+      continue;
+    }
+    if(only&&!only.has(key))continue;
+    if(exclude&&exclude.has(key))continue;
+    const m=SECMETA[key]; if(!m||!m.has(d))continue;
+    const body = key==='interests' ? (chips?m.chips(d):m.text(d)) : m.body(d,L);
+    out.push(wrap(L[m.lab]||key,body,I[SEC_ICON[key]]||I.dots));
+  }
+  return out;
+}
+const wrapPlain=(h,b)=>`<section class="blk"><div class="h">${h}</div>${b}</section>`;
+const wrapHv=(h,b)=>`<section class="blk hv-sec"><div class="h">${h}</div>${b}</section>`;
+const wrapMin=(h,b)=>`<section class="blk sec"><div class="h">${h}</div><div>${b}</div></section>`;
+const wrapSh=(h,b)=>`<div class="sh">${h}</div>${b}`;
+const wrapBadge=(h,b,ic)=>`<section class="blk bd-sec"><div class="h"><span class="bd-ic">${ic||''}</span><span class="bd-ht">${h}</span></div>${b}</section>`;
+const wrapTl=(h,b,ic)=>`<section class="blk tl-item"><span class="tl-node">${ic||''}</span><div class="tl-head">${h}</div>${b}</section>`;
+
+/* her şablon: sayfa parçaları (head=yalnız 1. sayfa, side=yan sütun, blocks=akış) */
+function cvParts(t,d,L,order){
+  const p=d.personal;
+  if(t==='oxford')return {head:`${p.photo?`<img class="ox-photo" src="${p.photo}">`:''}<div class="ox-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="ox-title">${esc(p.title)}</div>`:''}<div class="ox-contact">${contactInline(p)}</div>`,side:'',blocks:pickedBlocks(d,L,order,{wrap:wrapPlain})};
+  if(t==='harvard')return {head:`<div class="hv-top"><div><div class="hv-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="hv-title">${esc(p.title)}</div>`:''}<div class="hv-contact">${[p.email,p.phone,p.city,p.website,p.linkedin].filter(any).map(x=>`<span>${esc(x)}</span>`).join('')}</div></div>${p.photo?`<img class="hv-photo" src="${p.photo}">`:''}</div>`,side:'',blocks:pickedBlocks(d,L,order,{wrap:wrapHv})};
+  if(t==='minimal')return {head:`<div class="mn-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="mn-title">${esc(p.title)}</div>`:''}<div class="mn-contact">${[p.email,p.phone,p.city,p.website,p.linkedin].filter(any).map(x=>`<span>${esc(x)}</span>`).join('')}</div>`,side:'',blocks:pickedBlocks(d,L,order,{wrap:wrapMin})};
+  if(t==='modern')return {head:`<div class="md-head">${p.photo?`<img class="md-photo" src="${p.photo}">`:''}<div><div class="md-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="md-title">${esc(p.title)}</div>`:''}<div class="md-contact">${[['mail',p.email],['phone',p.phone],['pin',p.city],['globe',p.website],['inB',p.linkedin]].filter(x=>any(x[1])).map(x=>`<span>${I[x[0]]}${esc(x[1])}</span>`).join('')}</div></div></div>`,side:'',blocks:pickedBlocks(d,L,order,{wrap:wrapPlain,chips:true})};
+  if(t==='cambridge'){const ss=new Set(['skills','languages','interests']);return {head:`<div class="cb-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="cb-title">${esc(p.title)}</div>`:''}`,side:`${p.photo?`<img class="cb-photo" src="${p.photo}">`:''}<div class="sh">${L.contact}</div>${contactStacked(p,'cb-ci',true)}${pickedBlocks(d,L,order,{wrap:wrapSh,only:ss,chips:true}).join('')}`,blocks:pickedBlocks(d,L,order,{wrap:wrapPlain,exclude:ss})};}
+  if(t==='creative'){const ss=new Set(['skills','languages','interests']);return {head:'',side:`<div class="cr-photowrap${p.photo?'':' cr-noPhoto'}">${p.photo?`<img class="cr-photo" src="${p.photo}">`:''}<div class="cr-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="cr-title">${esc(p.title)}</div>`:''}</div><div class="sh">${L.contact}</div>${contactStacked(p,'cr-ci',true)}${pickedBlocks(d,L,order,{wrap:wrapSh,only:ss,chips:true}).join('')}`,blocks:pickedBlocks(d,L,order,{wrap:wrapPlain,exclude:ss})};}
+  if(t==='banner'){const ss=new Set(['skills','languages','interests']);
+    const summary=any(d.summary)?`<div class="bn-summary">${esc(d.summary)}</div>`:'';
+    return {head:`<div class="bn-head"><div class="bn-htext"><div class="bn-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="bn-title">${esc(p.title)}</div>`:''}</div>${p.photo?`<img class="bn-photo" src="${p.photo}">`:''}</div>${summary}`,
+      side:`<div class="sh">${L.contact}</div>${contactStacked(p,'bn-ci',true)}${pickedBlocks(d,L,order,{wrap:wrapSh,only:ss,chips:true}).join('')}`,
+      blocks:pickedBlocks(d,L,order,{wrap:wrapPlain,exclude:new Set(['summary','skills','languages','interests'])})};}
+  if(t==='timeline'){const ss=new Set(['skills','languages','interests']);
+    return {head:`<div class="tl-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="tl-title">${esc(p.title)}</div>`:''}`,
+      side:`${p.photo?`<img class="tl-photo" src="${p.photo}">`:''}<div class="sh">${L.contact}</div>${contactStacked(p,'tl-ci',true)}${pickedBlocks(d,L,order,{wrap:wrapSh,only:ss,chips:true}).join('')}`,
+      blocks:pickedBlocks(d,L,order,{wrap:wrapTl,exclude:ss})};}
+  if(t==='badge'){
+    const contact=[['mail',p.email],['phone',p.phone],['pin',p.city],['globe',p.website],['inB',p.linkedin]].filter(x=>any(x[1])).map(x=>`<span>${I[x[0]]}${esc(x[1])}</span>`).join('');
+    return {head:`<div class="bd-band">${p.photo?`<img class="bd-photo" src="${p.photo}">`:''}<div><div class="bd-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="bd-title">${esc(p.title)}</div>`:''}</div></div>${contact?`<div class="bd-contact">${contact}</div>`:''}`,
+      side:'',blocks:pickedBlocks(d,L,order,{wrap:wrapBadge,chips:true})};}
+  /* berkeley */
+  const ss=new Set(['skills','languages','certificates','interests','references']);
+  return {head:`<div class="bk-head"><div><div class="bk-name">${esc(fullName(p))||'Ad Soyad'}</div>${any(p.title)?`<div class="bk-title">${esc(p.title)}</div>`:''}<div class="bk-contact">${[['mail',p.email],['phone',p.phone],['pin',p.city],['globe',p.website],['inB',p.linkedin]].filter(x=>any(x[1])).map(x=>`<span>${I[x[0]]}${esc(x[1])}</span>`).join('')}</div></div>${p.photo?`<img class="bk-photo" src="${p.photo}">`:''}</div>`,side:pickedBlocks(d,L,order,{wrap:wrapPlain,only:ss,chips:true}).join('')||'&nbsp;',blocks:pickedBlocks(d,L,order,{wrap:wrapPlain,exclude:ss})};
+}
+/* sayfa iskeleti: head, side, flow’u şablona göre yerleştirir */
+const PAGE_ASM={
+  oxford:(h,s,f)=>h+f,
+  harvard:(h,s,f)=>h+f,
+  minimal:(h,s,f)=>h+f,
+  modern:(h,s,f)=>h+`<div class="md-body">${f}</div>`,
+  cambridge:(h,s,f)=>`<div class="cb-side">${s}</div><div class="cb-main">${h}${f}</div>`,
+  creative:(h,s,f)=>`<div class="cr-side">${s}</div><div class="cr-main">${h}${f}</div>`,
+  berkeley:(h,s,f)=>`${h}<div class="bk-body"><div class="bk-main">${f}</div><div class="bk-side">${s}</div></div>`,
+  banner:(h,s,f)=>`${h}<div class="bn-body"><div class="bn-main">${f}</div><div class="bn-side">${s}</div></div>`,
+  timeline:(h,s,f)=>`<div class="tl-side">${s}</div><div class="tl-main">${h}<div class="tl-track">${f}</div></div>`,
+  badge:(h,s,f)=>h+f
+};
+const PAGE_W=794, PAGE_H=1123, FOOTER_H=42;
+
+function fmtLongDate(d,lang){
+  const tr=['Ocak','Şubat','Mart','Nisan','Mayıs','Haziran','Temmuz','Ağustos','Eylül','Ekim','Kasım','Aralık'];
+  const en=['January','February','March','April','May','June','July','August','September','October','November','December'];
+  const day=d.getDate(), y=d.getFullYear();
+  return lang==='en' ? `${en[d.getMonth()]} ${day}, ${y}` : `${day} ${tr[d.getMonth()]} ${y}`;
+}
+function footerText(cv){
+  const lang=cv.lang||'tr';
+  const name=fullName(cv.data.personal);
+  const date=fmtLongDate(new Date(),lang);
+  if(lang==='en') return name ? `This CV was created for ${esc(name)} on ${date} by CV Atölyesi.` : `This CV was created on ${date} by CV Atölyesi.`;
+  return name ? `Bu CV ${esc(name)} adına ${date} tarihinde CV Atölyesi tarafından oluşturulmuştur.` : `Bu CV ${date} tarihinde CV Atölyesi tarafından oluşturulmuştur.`;
+}
+function footerHTML(cv,pageNo,total){
+  return `<div class="cv-footer"><span class="ft-text">${footerText(cv)}</span><span class="ft-num">${pageNo}/${total}</span></div>`;
+}
+
+/* bir bölüm bloğunun başlığını ve bölünebilir girdilerini bulur */
+function blockUnits(sec){
+  const header=[...sec.children].find(c=>c.classList&&c.classList.contains('h'))||null;
+  const inner=[...sec.children].filter(c=>c!==header);
+  // minimal şablon: girdiler ekstra bir sarmalayıcı div içinde
+  if(inner.length===1 && inner[0].tagName==='DIV'
+     && !inner[0].classList.contains('entry') && !inner[0].classList.contains('lead') && !inner[0].classList.contains('chips')
+     && inner[0].children.length>1){
+    return {header, container:inner[0], items:[...inner[0].children]};
+  }
+  return {header, container:sec, items:inner};
+}
+function buildContinuation(sec, u, removed){
+  const cont=sec.cloneNode(false);
+  const headerClone=u.header?u.header.cloneNode(true):null;
+  if(u.container===sec){
+    if(headerClone)cont.appendChild(headerClone);
+    removed.forEach(n=>cont.appendChild(n));
+  }else{
+    if(headerClone)cont.appendChild(headerClone);
+    const w=u.container.cloneNode(false); removed.forEach(n=>w.appendChild(n)); cont.appendChild(w);
+  }
+  return cont;
+}
+/* flow'a bir bloğu yerleştirmeye çalışır; gerekiyorsa girdi düzeyinde böler */
+function placeBlock(html, flow, docEl, maxH){
+  const tmp=document.createElement('div'); tmp.innerHTML=html;
+  const node=tmp.firstElementChild;
+  if(!node) return {empty:true};
+  flow.appendChild(node);
+  if(docEl.scrollHeight<=maxH+1) return {fit:node, rest:null};
+  const u=blockUnits(node);
+  if(u.items.length<=1){ flow.removeChild(node); return {fit:null, rest:node}; } // bölünemez → ertele
+  const removed=[];
+  while(u.items.length>1 && docEl.scrollHeight>maxH+1){
+    const last=u.items.pop(); u.container.removeChild(last); removed.unshift(last);
+  }
+  if(docEl.scrollHeight>maxH+1){ // başlık+1 girdi bile sığmadı → tümünü ertele
+    removed.forEach(n=>u.container.appendChild(n));
+    flow.removeChild(node);
+    return {fit:null, rest:node};
+  }
+  if(!removed.length) return {fit:node, rest:null};
+  return {fit:node, rest:buildContinuation(node,u,removed)};
+}
+
+function paginate(cv){
+  ensureMeta(cv);
+  const d = cv.data;
+  const L = effLabels(cv);
+  RC={skillBars:!!cv.opts.skillBars,langBars:!!cv.opts.langBars};
+  const useFooter=cv.opts.footer!==false;
+  const U = useFooter ? PAGE_H-FOOTER_H : PAGE_H;
+  const parts=cvParts(cv.template,d,L,cv.order);
+  const asm=PAGE_ASM[cv.template]||PAGE_ASM.oxford;
+  const accent=cv.accent||TEMPLATES[cv.template].accent;
+  const shell=(headHTML,sideHTML,flowInner)=>`<div class="cv-document tpl-${cv.template}" style="--accent:${accent}">${asm(headHTML,sideHTML,'<div class="flowwrap">'+flowInner+'</div>')}</div>`;
+  const finish=(arr)=>{ // sayfa numarası + alt not enjekte et (toplam belli olunca)
+    if(!useFooter) return arr;
+    const tot=arr.length;
+    return arr.map((p,i)=>p.replace(/<\/div>\s*$/, footerHTML(cv,i+1,tot)+'</div>'));
+  };
+  if(!parts.blocks.length) return finish([shell(parts.head,parts.side,'')]);
+  const canMeasure = typeof document!=='undefined' && document.body;
+  if(!canMeasure) return finish([shell(parts.head,parts.side,parts.blocks.join(''))]);
+  const meas=document.createElement('div');
+  meas.style.cssText='position:fixed;left:-10000px;top:0;width:'+PAGE_W+'px;visibility:hidden';
+  document.body.appendChild(meas);
+  const pages=[]; const queue=parts.blocks.slice(); let pageIndex=0, guard=0;
+  while(queue.length && guard++<200){
+    const pageEl=document.createElement('div'); pageEl.className='page';
+    pageEl.innerHTML=shell(pageIndex===0?parts.head:'', pageIndex===0?parts.side:'', '');
+    meas.appendChild(pageEl);
+    const docEl=pageEl.querySelector('.cv-document');
+    docEl.style.minHeight=U+'px'; // ölçüm için kullanılabilir yükseklik (footer için yer ayrılır)
+    const flow=pageEl.querySelector('.flowwrap');
+    let placedAny=false;
+    while(queue.length){
+      const r=placeBlock(queue[0], flow, docEl, U);
+      if(r.empty){ queue.shift(); continue; }
+      if(r.fit){
+        queue.shift(); placedAny=true;
+        if(r.rest){ queue.unshift(r.rest.outerHTML); break; } // sayfa doldu
+        continue;
+      }
+      if(!placedAny){ // sayfa boş ama blok tek başına sığmıyor → zorla yerleştir
+        const t=document.createElement('div'); t.innerHTML=queue[0]; flow.appendChild(t.firstElementChild);
+        queue.shift(); placedAny=true; break;
+      }
+      break; // sonraki sayfaya ertele
+    }
+    docEl.style.minHeight=''; // çıktıda tam A4 yüksekliği (CSS) kullanılsın
+    pages.push(docEl.outerHTML);
+    meas.removeChild(pageEl);
+    pageIndex++;
+    if(!placedAny && queue.length) queue.shift();
+  }
+  meas.remove();
+  return finish(pages.length?pages:[shell(parts.head,parts.side,parts.blocks.join(''))]);
+}
+
+function ensureMeta(cv){
+  if(!cv.opts)cv.opts={};
+  const sb=['cambridge','creative','berkeley','modern','banner','timeline'].indexOf(cv.template)>=0;
+  if(cv.opts.skillBars===undefined)cv.opts.skillBars=sb;
+  if(cv.opts.langBars===undefined)cv.opts.langBars=sb;
+  if(cv.opts.footer===undefined)cv.opts.footer=true;
+  if(!cv.headings)cv.headings={};
+  if(!cv.headings.tr)cv.headings.tr={};
+  if(!cv.headings.en)cv.headings.en={};
+  if(!cv.data.custom)cv.data.custom=[];
+  (cv.data.references||[]).forEach(r=>{ if(r.title===undefined&&any(r.position))r.title=r.position; if(r.email===undefined&&any(r.contact))r.email=r.contact; });
+  cv.data.custom.forEach(c=>{if(!c.id)c.id=uid();});
+  const want=ORDER_DEFAULT.concat((cv.data.custom||[]).map(c=>'custom:'+c.id));
+  if(!Array.isArray(cv.order))cv.order=want.slice();
+  else{cv.order=cv.order.filter(k=>want.indexOf(k)>=0);for(const k of want)if(cv.order.indexOf(k)<0)cv.order.push(k);}
+  return cv;
+}
+function effLabels(cv){const lang=cv.lang||'tr';const ov=(cv.headings&&cv.headings[lang])||{};const m=Object.assign({},LBL[lang]);for(const k in ov){if(any(ov[k]))m[k]=ov[k];}return m;}
+
+function renderDoc(cv,{sample=false}={}){
+  ensureMeta(cv);
+  const useSample = sample && isEmptyData(cv.data);
+  const d = useSample ? SAMPLE : cv.data;
+  const L = useSample ? LBL[cv.lang||'tr'] : effLabels(cv);
+  RC={skillBars:!!cv.opts.skillBars,langBars:!!cv.opts.langBars};
+  const order = useSample ? ORDER_DEFAULT : cv.order;
+  const accent = cv.accent || TEMPLATES[cv.template].accent;
+  const parts = cvParts(cv.template,d,L,order);
+  const asm = PAGE_ASM[cv.template]||PAGE_ASM.oxford;
+  return `<div class="cv-document tpl-${cv.template}" style="--accent:${accent}">${asm(parts.head,parts.side,'<div class="flowwrap">'+parts.blocks.join('')+'</div>')}</div>`;
+}
+
+/* ============================================================
+   THUMBNAILS
+   ============================================================ */
+function thumbHTML(cv,sample){return `<div class="thumb-inner">${renderDoc(cv,{sample})}</div>`;}
+function applyThumbs(scope){
+  (scope||document).querySelectorAll('.thumb-inner').forEach(inner=>{
+    const w=inner.parentElement.clientWidth; if(!w)return;
+    const s=w/794; inner.style.transform='scale('+s+')'; inner.style.width='794px';
+  });
+}
+
+/* ============================================================
+   GALLERY
+   ============================================================ */
+function renderGallery(){
+  current=null;
+  const list=[...DB.index].sort((a,b)=>b.updatedAt-a.updatedAt);
+  root.innerHTML=`
+  <div class="topbar">
+    <div class="brand"><div class="logo">CV</div><div>CV Atölyesi<small>Profesyonel özgeçmiş oluşturucu</small></div></div>
+    <div class="spacer"></div>
+    <button class="btn primary" id="newBtn">${I.plus}Yeni CV</button>
+  </div>
+  <div class="wrap">
+    <section class="welcome">
+      <h2>CV Atölyesi'ne hoş geldiniz</h2>
+      <p>Profesyonel bir CV'yi dakikalar içinde hazırlayıp PDF olarak indirebilirsiniz. Hazır şablonlar, canlı önizleme ve otomatik sayfalama ile işiniz kolaylaşsın. Başarılar dileriz!</p>
+      <div class="welcome-by">Elektrik Elektronik Mühendisi Serhat ŞAKİROĞLU tarafından geliştirilmiştir.</div>
+    </section>
+    <div class="ghead">
+      <div><div class="gtitle">Özgeçmişlerim</div><div class="gsub">${list.length?list.length+' kayıtlı CV · değişiklikler otomatik kaydedilir':'Henüz CV yok — ilkini oluştur'}</div></div>
+    </div>
+    <div class="grid" id="grid">
+      <button class="newcard" id="newCard"><span class="plus">${I.plus}</span><b>Yeni CV oluştur</b></button>
+      ${list.map(m=>cardHTML(m)).join('')}
+    </div>
+  </div>`;
+  // thumbnails
+  list.forEach(m=>{const cv=cvCache[m.id];const host=$('#thumb_'+m.id);if(cv&&host)host.innerHTML=thumbHTML(cv,false);});
+  applyThumbs(root);
+  $('#newBtn').onclick=$('#newCard').onclick=openNewModal;
+  list.forEach(m=>{
+    $('#open_'+m.id).onclick=()=>openEditor(m.id);
+    $('#menu_'+m.id).onclick=(e)=>{e.stopPropagation();openCardMenu(m,e.currentTarget);};
+  });
+}
+function cardHTML(m){return `
+  <div class="card">
+    <div class="preview" id="open_${m.id}"><div id="thumb_${m.id}"></div>
+      <span class="tplchip">${TEMPLATES[m.template]?TEMPLATES[m.template].name:m.template}</span>
+      <div class="cardmenu"><button class="icon-btn" id="menu_${m.id}">${I.dots}</button></div>
+    </div>
+    <div class="meta"><div class="nm">${esc(m.name)}</div><div class="dt">${I.cal&&''}${m.lang==='en'?'EN':'TR'} · ${fmtDate(m.updatedAt)}</div></div>
+  </div>`;
+}
+function openCardMenu(m,btn){
+  closeMenus();
+  const r=btn.getBoundingClientRect();
+  const el=document.createElement('div');el.className='menu';el.dataset.menu='1';
+  el.innerHTML=`
+    <button data-a="open">${I.edit}Düzenle</button>
+    <button data-a="pdf">${I.download}PDF indir</button>
+    <button data-a="rename">${I.doc}Yeniden adlandır</button>
+    <button data-a="dup">${I.copy}Kopyasını oluştur</button>
+    <div class="sep"></div>
+    <button class="del" data-a="del">${I.trash}Sil</button>`;
+  document.body.appendChild(el);
+  el.style.top=(r.bottom+6+window.scrollY)+'px';
+  let left=r.right-180+window.scrollX; el.style.left=Math.max(8,left)+'px';
+  el.onclick=(e)=>{const a=e.target.closest('button')?.dataset.a;if(!a)return;closeMenus();
+    if(a==='open')openEditor(m.id);
+    else if(a==='pdf'){const cv=cvCache[m.id];downloadPDF(cv);}
+    else if(a==='rename')renameCV(m.id);
+    else if(a==='dup')duplicateCV(m.id);
+    else if(a==='del')confirmDelete(m.id);
+  };
+}
+function closeMenus(){document.querySelectorAll('[data-menu]').forEach(e=>e.remove());}
+document.addEventListener('click',e=>{if(!e.target.closest('[data-menu]')&&!e.target.closest('.cardmenu'))closeMenus();});
+
+/* ============================================================
+   CV CRUD
+   ============================================================ */
+async function persist(cv){
+  cv.updatedAt=Date.now();
+  cvCache[cv.id]=cv;
+  const meta={id:cv.id,name:cv.name,template:cv.template,accent:cv.accent,lang:cv.lang,updatedAt:cv.updatedAt};
+  const i=DB.index.findIndex(x=>x.id===cv.id);
+  if(i>=0)DB.index[i]=meta; else DB.index.push(meta);
+  await Store.set('cv:'+cv.id,JSON.stringify(cv));
+  await Store.set('cv_index',JSON.stringify(DB.index));
+}
+async function createCV(name,template){
+  const cv={id:uid(),name:name||'Adsız CV',template,accent:TEMPLATES[template].accent,lang:'tr',updatedAt:Date.now(),data:blankData()};
+  ensureMeta(cv);
+  await persist(cv); return cv;
+}
+async function duplicateCV(id){
+  const src=cvCache[id]; if(!src)return;
+  const cv=JSON.parse(JSON.stringify(src)); cv.id=uid(); cv.name=src.name+' (kopya)';
+  await persist(cv); toast('Kopya oluşturuldu',true); renderGallery();
+}
+async function deleteCV(id){
+  DB.index=DB.index.filter(x=>x.id!==id); delete cvCache[id];
+  await Store.del('cv:'+id); await Store.set('cv_index',JSON.stringify(DB.index));
+}
+function renameCV(id){
+  const cv=cvCache[id];
+  openPrompt('CV adını değiştir','Bu ad sadece senin görmen içindir, CV içeriğine yazılmaz.',cv.name,async(val)=>{
+    cv.name=val||cv.name; await persist(cv); if(current&&current.id===id)$('#cvName').value=cv.name;
+    if(!current)renderGallery();
+  });
+}
+function confirmDelete(id){
+  const cv=cvCache[id];
+  openConfirm('CV silinsin mi?','“'+esc(cv.name)+'” kalıcı olarak silinecek. Bu işlem geri alınamaz.','Sil',async()=>{
+    await deleteCV(id); toast('CV silindi',true); if(current&&current.id===id){current=null;renderGallery();}else renderGallery();
+  });
+}
+
+/* ============================================================
+   EDITOR
+   ============================================================ */
+function openEditor(id){
+  current=cvCache[id]; if(!current)return;
+  if(!current.accent)current.accent=TEMPLATES[current.template].accent;
+  root.innerHTML=`
+  <div class="editbar">
+    <button class="icon-btn" id="backBtn" title="Galeriye dön">${I.back}</button>
+    <input class="cvname" id="cvName" value="${esc(current.name)}" title="CV adı">
+    <span class="saveind" id="saveInd"><span class="dot"></span><span id="saveTxt">Kaydedildi</span></span>
+    <div class="spacer"></div>
+    <span class="langlbl" title="CV'nin bölüm başlıkları ve tarih biçimi bu dile göre olur. İçeriği sen yazarsın.">CV dili</span>
+    <div class="langseg" id="langSeg">
+      <button data-lang="tr" class="${current.lang==='tr'?'on':''}">Türkçe</button>
+      <button data-lang="en" class="${current.lang==='en'?'on':''}">English</button>
+    </div>
+    <button class="btn primary" id="pdfBtn">${I.download}PDF indir</button>
+  </div>
+  <div class="editmain">
+    <div class="formpane" id="formPane">${formHTML()}</div>
+    <div class="previewpane" id="previewPane"><div class="paper-scale" id="paperScale"><div class="paper" id="paperHost"></div></div></div>
+  </div>`;
+  $('#backBtn').onclick=()=>{flushSave();renderGallery();};
+  $('#cvName').addEventListener('input',e=>{current.name=e.target.value;scheduleSave();});
+  $('#pdfBtn').onclick=()=>downloadPDF(current);
+  $('#langSeg').onclick=e=>{const b=e.target.closest('button');if(!b)return;setLang(b.dataset.lang);};
+  bindForm();
+  updatePreview();
+  window.removeEventListener('resize',fitPreview);
+  window.addEventListener('resize',fitPreview);
+}
+
+function setLang(lang){
+  if(current.lang===lang)return; current.lang=lang;
+  $('#langSeg').querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.lang===lang));
+  rebuildAllForm(); updatePreview(); scheduleSave();
+}
+
+/* ---------- preview ---------- */
+function updatePreview(){const host=$('#paperHost');if(!host)return;const pages=paginate(current);host.innerHTML=pages.map(p=>`<div class="page">${p}</div>`).join('');fitPreview();}
+function fitPreview(){const pane=$('#previewPane'),scale=$('#paperScale'),host=$('#paperHost');if(!pane||!scale||!host)return;
+  const avail=pane.clientWidth-60; let s=Math.min(1,avail/794); if(s<0.2)s=0.2;
+  scale.style.transform='scale('+s+')';
+  const h=host.scrollHeight||1123;
+  scale.style.width=(794*s)+'px';
+  scale.style.height=(h*s)+'px';
+}
+
+/* ---------- save ---------- */
+function scheduleSave(){setSaveState('saving');clearTimeout(saveTimer);saveTimer=setTimeout(flushSave,650);}
+async function flushSave(){clearTimeout(saveTimer);if(!current)return;await persist(current);setSaveState('saved');}
+function setSaveState(s){const ind=$('#saveInd'),t=$('#saveTxt');if(!ind)return;if(s==='saving'){ind.classList.add('saving');t.textContent='Kaydediliyor…';}else{ind.classList.remove('saving');t.textContent='Kaydedildi';}}
+function schedulePreview(){clearTimeout(prevTimer);prevTimer=setTimeout(updatePreview,180);}
+
+/* ---------- model path helpers ---------- */
+function getPath(o,path){return path.split('.').reduce((a,k)=>a==null?a:a[k],o);}
+function setPath(o,path,val){const ks=path.split('.');let a=o;for(let i=0;i<ks.length-1;i++){a=a[ks[i]];}a[ks[ks.length-1]]=val;}
+
+/* ============================================================
+   FORM
+   ============================================================ */
+const CHEV=I.back.replace('15 18l-6-6 6-6','9 6l6 6-6 6');
+const TIPS={
+  title:'Hedeflediğin role uygun bir ünvan yaz. Örnek: "Pazarlama Uzmanı" ya da "Frontend Geliştirici".',
+  summary:'2–3 cümlede kendini tanıt: ne iş yaparsın, kaç yıl deneyim, en güçlü yanın ne? Örnek: "Kullanıcı odaklı ürünler tasarlayan, 7 yıl deneyimli bir tasarımcıyım. Karmaşık akışları sade arayüzlere dönüştürürüm."',
+  expDesc:'Görev değil sonuç yaz, mümkünse sayı kullan. Örnek: "Mobil uygulamayı yeniden tasarlayarak kullanıcı bağlılığını %38 artırdım." Maddelerin başına • koyabilirsin.',
+  eduDesc:'İsteğe bağlı: bitirme projesi, onur/yüksek onur derecesi, burs ya da ilgili dersler.',
+  skills:'Sadece becerinin adını yaz (örn: Excel, Python, Müşteri İlişkileri). Seviye çubuğunu yukarıdaki anahtardan açıp kapatabilirsin.',
+  projects:'Öne çıkan projelerin. Örnek: "Stok takip uygulaması — 200+ kullanıcı." Varsa bağlantısını da ekle.',
+  hobbies:'Virgülle ayır. Seni anlatan, sohbet başlatabilecek şeyler iyi durur. Örnek: "Analog fotoğrafçılık, satranç, dağ yürüyüşü."'
+};
+const MON={tr:['Oca','Şub','Mar','Nis','May','Haz','Tem','Ağu','Eyl','Eki','Kas','Ara'],en:['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec']};
+function fmtMonth(val,lang){const m=/^(\d{4})-(\d{2})$/.exec(val||'');if(!m)return val;return MON[lang||'tr'][+m[2]-1]+' '+m[1];}
+
+const SECTION_PRESETS=[
+  {type:'awards',title:'Ödüller & Başarılar',layout:'list',icon:'award',f1:'Ödül / başarı',f2:'Veren kurum',hasDate:true,hasDesc:false},
+  {type:'publications',title:'Yayınlar',layout:'list',icon:'doc',f1:'Yayın başlığı',f2:'Dergi / yayıncı',hasDate:true,hasDesc:false},
+  {type:'events',title:'Etkinlikler & Konferanslar',layout:'list',icon:'star',f1:'Etkinlik / konuşma',f2:'Yer / organizasyon',hasDate:true,hasDesc:false},
+  {type:'volunteer',title:'Gönüllülük',layout:'list',icon:'heart',f1:'Rol',f2:'Kurum',hasDate:true,hasDesc:true},
+  {type:'courses',title:'Kurslar & Eğitimler',layout:'list',icon:'cap',f1:'Kurs adı',f2:'Kurum',hasDate:true,hasDesc:false},
+  {type:'extra',title:'Ek Bilgi',layout:'text',icon:'layers',placeholder:'Eklemek istediğin diğer bilgiler…'},
+  {type:'cover',title:'Ön Yazı',layout:'text',icon:'quote',placeholder:'Sayın yetkili, …'},
+  {type:'custom',title:'Özel Bölüm',layout:'list',icon:'plus',f1:'Başlık',f2:'Alt başlık',hasDate:true,hasDesc:true}
+];
+
+function tipBtn(key){return key?` <button class="tip" type="button" data-tip="${key}" title="İpucu göster">?</button>`:'';}
+function field(path,label,ph,type,tip){const v=esc(getPath(current.data,path)||'');
+  const lab=`<label>${label}${tipBtn(tip)}</label>`;
+  if(type==='ta')return `<div class="field">${lab}<textarea class="ta" data-model="${path}" placeholder="${ph||''}">${v}</textarea></div>`;
+  return `<div class="field">${lab}<input class="inp" data-model="${path}" value="${v}" placeholder="${ph||''}"></div>`;
+}
+function dateField(path,label){const v=esc(getPath(current.data,path)||'');
+  return `<div class="field"><label>${label}</label><div class="datewrap"><input class="inp" data-model="${path}" value="${v}" placeholder="2021 / Eyl 2021"><button class="cal-btn" type="button" data-cal="${path}" title="Takvimden seç">${I.cal}</button><input type="month" class="cal-hidden" data-calfor="${path}"></div></div>`;
+}
+function headingField(key){const lang=current.lang||'tr';const cur=esc((current.headings[lang]||{})[key]||'');const def=esc(LBL[lang][key]);
+  return `<div class="field"><label>Bölüm başlığı <span class="muted-mini">(boş = "${def}")</span></label><input class="inp" data-heading="${key}" value="${cur}" placeholder="${def}"></div>`;
+}
+function optToggle(optKey,labelTxt){const on=!!current.opts[optKey];return `<div class="optrow"><span class="ot">${labelTxt}</span><label class="switch"><input type="checkbox" data-opt="${optKey}" ${on?'checked':''}><span class="sl"></span></label></div>`;}
+
+function fsec(open,icon,title,bodyId,countTxt,body,key){return `<details class="fsec"${key?` data-key="${key}"`:''} ${open?'open':''}><summary><span class="si">${icon}</span>${title}${countTxt?`<span class="cnt">${countTxt}</span>`:''}<span class="chev">${CHEV}</span></summary><div class="fbody" id="${bodyId||''}">${body}</div></details>`;}
+
+function osec(key,icon,title,count,body,pos){pos=pos||{};
+  return `<details class="fsec" data-key="${key}"><summary>
+    <span class="grip" draggable="true" title="Sürükle">${I.grip}</span>
+    <span class="si">${icon}</span><span class="stitle">${title}</span>${count?`<span class="cnt">${count}</span>`:''}
+    <span class="ordbtns"><input class="ordnum" type="number" min="1" max="${pos.total||9}" value="${pos.n||1}" data-ordnum="${key}" title="Sıra no — yaz ve Enter"><button type="button" data-moveup="${key}" ${pos.first?'disabled':''} title="Yukarı taşı">${I.up}</button><button type="button" data-movedown="${key}" ${pos.last?'disabled':''} title="Aşağı taşı">${I.down}</button></span>
+    <span class="chev">${CHEV}</span></summary><div class="fbody">${body}</div></details>`;
+}
+const SECFORM={
+  summary:()=>({icon:I.quote,title:'Profil / Hakkımda',count:'',body:headingField('profile')+field('summary','Kısa özet','Kendini 2-3 cümleyle tanıt.','ta','summary')}),
+  experience:()=>({icon:I.brief,title:'İş Deneyimi',count:countTxt(current.data.experience),body:`${headingField('experience')}<div id="list_experience">${listExperience()}</div><button class="addbtn" data-add="experience">${I.plus}Deneyim ekle</button>`}),
+  education:()=>({icon:I.cap,title:'Eğitim',count:countTxt(current.data.education),body:`${headingField('education')}<div id="list_education">${listEducation()}</div><button class="addbtn" data-add="education">${I.plus}Eğitim ekle</button>`}),
+  skills:()=>({icon:I.star,title:'Beceriler',count:countTxt(current.data.skills),body:`${headingField('skills')}${optToggle('skillBars','Seviye çubuğunu göster')}<div id="list_skills">${listSkills()}</div><button class="addbtn" data-add="skills">${I.plus}Beceri ekle</button>`}),
+  languages:()=>({icon:I.globe,title:'Diller',count:countTxt(current.data.languages),body:`${headingField('languages')}${optToggle('langBars','Seviye çubuğunu göster')}<div id="list_languages">${listLanguages()}</div><button class="addbtn" data-add="languages">${I.plus}Dil ekle</button>`}),
+  certificates:()=>({icon:I.award,title:'Sertifikalar',count:countTxt(current.data.certificates),body:`${headingField('certificates')}<div id="list_certificates">${listCertificates()}</div><button class="addbtn" data-add="certificates">${I.plus}Sertifika ekle</button>`}),
+  projects:()=>({icon:I.layers,title:'Projeler',count:countTxt(current.data.projects),body:`${headingField('projects')}<div id="list_projects">${listProjects()}</div><button class="addbtn" data-add="projects">${I.plus}Proje ekle</button>`}),
+  interests:()=>({icon:I.heart,title:'İlgi Alanları',count:'',body:headingField('interests')+field('hobbies','Hobiler / ilgi alanları','Virgülle ayır: Fotoğrafçılık, satranç, dağ yürüyüşü','ta','hobbies')}),
+  references:()=>({icon:I.dots,title:'Referanslar',count:countTxt(current.data.references),body:`${headingField('references')}<div id="list_references">${listReferences()}</div><button class="addbtn" data-add="references">${I.plus}Referans ekle</button>`})
+};
+function formSection(key,pos){
+  if(key.indexOf('custom:')===0){const id=key.slice(7);const idx=current.data.custom.findIndex(c=>c.id===id);if(idx<0)return '';return customSectionFsec(current.data.custom[idx],idx,pos);}
+  const f=SECFORM[key];if(!f)return '';const o=f();return osec(key,o.icon,o.title,o.count,o.body,pos);
+}
+
+function formHTML(){const d=current.data,p=d.personal;const order=(current.order&&current.order.length)?current.order:ORDER_DEFAULT;
+  return `
+  ${fsec(true,I.palette,'Tasarım','',null,`
+    <div class="field"><label>Şablon</label>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:54px;height:76px;border:1px solid var(--line);border-radius:7px;overflow:hidden;position:relative;flex:0 0 auto" class="mini"><div id="miniTpl"></div></div>
+        <div><div style="font-weight:600">${TEMPLATES[current.template].name}</div><button class="btn sm" id="tplBtn" style="margin-top:6px">Şablon değiştir</button></div>
+      </div>
+    </div>
+    <div class="field"><label>Renk teması</label><div class="swatches" id="swatches">
+      ${SWATCHES.map(c=>`<span class="sw ${current.accent===c?'on':''}" data-color="${c}" style="background:${c}"></span>`).join('')}
+      <label class="sw custom" title="Özel renk">${I.spark}<input type="color" id="customColor" value="${current.accent}"></label>
+    </div></div>
+    ${optToggle('footer','Sayfa altı bilgi notu ve numarası')}
+    <div class="hint" style="margin-top:-4px">Her sayfanın altına "… CV Atölyesi tarafından oluşturulmuştur" notu ve sayfa numarası (1/2) ekler.</div>
+  `,'__design__')}
+
+  ${fsec(true,I.user,'Kişisel Bilgiler','',null,`
+    <div class="photorow">
+      <div class="photo-prev" id="photoPrev">${p.photo?`<img src="${p.photo}">`:I.user}</div>
+      <div>
+        <button class="btn sm" id="photoBtn">${p.photo?'Değiştir':'Fotoğraf yükle'}</button>
+        ${p.photo?`<button class="btn sm ghost" id="photoDel" style="margin-left:6px">Kaldır</button>`:''}
+        <div class="hint">İsteğe bağlı. Fotoğraf koymazsan CV otomatik fotoğrafsız düzenlenir.</div>
+      </div>
+      <input type="file" id="photoInput" accept="image/*" class="hidden">
+    </div>
+    <div class="row2">${field('personal.firstName','Ad','Elif')}${field('personal.lastName','Soyad','Yılmaz')}</div>
+    ${field('personal.title','Ünvan / Pozisyon','Kıdemli Ürün Tasarımcısı',null,'title')}
+    <div class="row2">${field('personal.email','E-posta','elif@eposta.com')}${field('personal.phone','Telefon','+90 5xx xxx xx xx')}</div>
+    <div class="row2">${field('personal.city','Şehir','İstanbul, Türkiye')}${field('personal.birthDate','Doğum yılı / tarihi','1994')}</div>
+    <div class="row2">${field('personal.website','Web sitesi','site.com')}${field('personal.linkedin','LinkedIn','in/kullanici')}</div>
+    <div class="row3">${field('personal.nationality','Uyruk','T.C.')}${field('personal.maritalStatus','Medeni durum','—')}${field('personal.license','Ehliyet','B sınıfı')}</div>
+  `,'__personal__')}
+
+  <div class="draghint">${I.grip} Bölümleri tutamaçtan sürükleyerek ya da ▲ ▼ ile istediğin sıraya koyabilirsin.</div>
+  <div id="secSort">
+  ${order.map((key,i)=>formSection(key,{first:i===0,last:i===order.length-1,n:i+1,total:order.length})).join('')}
+  </div>
+  <button class="addbtn" data-addsection="1" style="margin-top:2px">${I.plus}Yeni bölüm ekle <span style="opacity:.7;font-weight:500">— ödüller, yayınlar, ek bilgi…</span></button>
+  `;
+}
+function countTxt(a){return hasList(a)?'· '+a.length:'';}
+
+function customSectionFsec(s,idx,pos){const icon=I[s.icon]||I.plus;pos=pos||{};
+  const body = s.layout==='text'
+    ? `${field(`custom.${idx}.title`,'Bölüm başlığı','Bölüm adı')}${field(`custom.${idx}.text`,'Metin',s.placeholder||'Buraya yaz…','ta')}<button class="btn sm danger" data-delsection="${idx}" style="margin-top:8px">${I.trash}Bölümü sil</button>`
+    : `${field(`custom.${idx}.title`,'Bölüm başlığı','Bölüm adı')}<div id="list_custom_${idx}">${listCustom(idx)}</div><button class="addbtn" data-addcustomitem="${idx}">${I.plus}Madde ekle</button><button class="btn sm danger" data-delsection="${idx}" style="margin-top:8px">${I.trash}Bölümü sil</button>`;
+  return `<details class="fsec custom" data-key="custom:${s.id}"><summary>
+    <span class="grip" draggable="true" title="Sürükle">${I.grip}</span>
+    <span class="si">${icon}</span><span class="stitle">${esc(s.title)}</span>${s.layout==='list'?`<span class="cnt">${countTxt(s.items)}</span>`:''}
+    <span class="ordbtns"><input class="ordnum" type="number" min="1" max="${pos.total||9}" value="${pos.n||1}" data-ordnum="custom:${s.id}" title="Sıra no — yaz ve Enter"><button type="button" data-moveup="custom:${s.id}" ${pos.first?'disabled':''} title="Yukarı taşı">${I.up}</button><button type="button" data-movedown="custom:${s.id}" ${pos.last?'disabled':''} title="Aşağı taşı">${I.down}</button></span>
+    <span class="chev">${CHEV}</span></summary><div class="fbody">${body}</div></details>`;
+}
+function listCustom(ci){const s=current.data.custom[ci];const tot=(s.items||[]).length;return (s.items||[]).map((it,i)=>
+  `<div class="subcard"><div class="sc-head"><span class="t">${esc(it.title||'Madde '+(i+1))}</span><div class="sc-tools"><button class="sc-mv" type="button" data-mvcup="${ci}" data-i="${i}" ${i===0?'disabled':''} title="Yukarı taşı">${I.up}</button><button class="sc-mv" type="button" data-mvcdown="${ci}" data-i="${i}" ${i===tot-1?'disabled':''} title="Aşağı taşı">${I.down}</button><button class="del-x" type="button" data-delcustomitem="${ci}" data-i="${i}" title="Sil">${I.trash}</button></div></div>
+   ${field(`custom.${ci}.items.${i}.title`,s.f1||'Başlık','')}
+   ${field(`custom.${ci}.items.${i}.sub`,s.f2||'Alt başlık / kurum','')}
+   ${s.hasDate!==false?dateField(`custom.${ci}.items.${i}.date`,'Tarih / yıl'):''}
+   ${s.hasDesc!==false?field(`custom.${ci}.items.${i}.desc`,'Açıklama','','ta'):''}</div>`).join('');}
+
+/* ----- repeatable list renderers ----- */
+function scWrap(key,idx,titleTxt,inner){const total=(current.data[key]||[]).length;return `<div class="subcard"><div class="sc-head"><span class="t">${esc(titleTxt)}</span><div class="sc-tools"><button class="sc-mv" type="button" data-mvup="${key}" data-i="${idx}" ${idx===0?'disabled':''} title="Yukarı taşı">${I.up}</button><button class="sc-mv" type="button" data-mvdown="${key}" data-i="${idx}" ${idx===total-1?'disabled':''} title="Aşağı taşı">${I.down}</button><button class="del-x" type="button" data-del="${key}" data-i="${idx}" title="Sil">${I.trash}</button></div></div>${inner}</div>`;}
+function listExperience(){return current.data.experience.map((e,i)=>scWrap('experience',i,e.position||'Deneyim '+(i+1),
+  `${field(`experience.${i}.position`,'Pozisyon','Kıdemli Tasarımcı')}
+   <div class="row2">${field(`experience.${i}.company`,'Şirket','Şirket adı')}${field(`experience.${i}.city`,'Şehir','İstanbul')}</div>
+   <div class="row2">${dateField(`experience.${i}.start`,'Başlangıç')}${dateField(`experience.${i}.end`,'Bitiş')}</div>
+   <label class="chk"><input type="checkbox" data-model="experience.${i}.current" ${e.current?'checked':''}>Halen devam ediyor</label>
+   ${field(`experience.${i}.description`,'Açıklama','• Başarılarını ve sorumluluklarını madde madde yaz.','ta','expDesc')}`)).join('');}
+function listEducation(){return current.data.education.map((e,i)=>scWrap('education',i,e.field||e.school||'Eğitim '+(i+1),
+  `${field(`education.${i}.school`,'Okul / Üniversite','Üniversite adı')}
+   <div class="row2">${field(`education.${i}.degree`,'Derece','Lisans')}${field(`education.${i}.field`,'Bölüm','Bilgisayar Müh.')}</div>
+   <div class="row3">${dateField(`education.${i}.start`,'Başlangıç')}${dateField(`education.${i}.end`,'Bitiş')}${field(`education.${i}.gpa`,'Not ort.','3.6')}</div>
+   ${field(`education.${i}.description`,'Açıklama (isteğe bağlı)','Bitirme projesi, onur derecesi vb.','ta','eduDesc')}`)).join('');}
+function listSkills(){return current.data.skills.map((s,i)=>scWrap('skills',i,s.name||'Beceri '+(i+1),
+  `${field(`skills.${i}.name`,'Beceri','Figma',null,'skills')}
+   <div class="field"><label>Seviye</label>${levelDots('skills',i,s.level)}</div>`)).join('');}
+function listLanguages(){return current.data.languages.map((s,i)=>scWrap('languages',i,s.name||'Dil '+(i+1),
+  `${field(`languages.${i}.name`,'Dil','İngilizce')}
+   <div class="field"><label>Seviye</label>${levelDots('languages',i,s.level)}</div>`)).join('');}
+function listCertificates(){return current.data.certificates.map((c,i)=>scWrap('certificates',i,c.name||'Sertifika '+(i+1),
+  `${field(`certificates.${i}.name`,'Sertifika adı','Google UX Design')}
+   <div class="row2">${field(`certificates.${i}.issuer`,'Kurum','Coursera')}${field(`certificates.${i}.year`,'Yıl','2022')}</div>
+   ${field(`certificates.${i}.description`,'Açıklama (isteğe bağlı)','Sertifika hakkında kısa açıklama.','ta')}`)).join('');}
+function listProjects(){return current.data.projects.map((p,i)=>scWrap('projects',i,p.name||'Proje '+(i+1),
+  `${field(`projects.${i}.name`,'Proje adı','Atlas Tasarım Sistemi',null,'projects')}
+   ${field(`projects.${i}.link`,'Bağlantı (isteğe bağlı)','github.com/...')}
+   ${field(`projects.${i}.description`,'Açıklama','Projeyi kısaca anlat.','ta')}`)).join('');}
+function listReferences(){return current.data.references.map((r,i)=>scWrap('references',i,r.name||'Referans '+(i+1),
+  `${field(`references.${i}.name`,'Ad Soyad','Dr. Ayşe Kaya')}
+   <div class="row2">${field(`references.${i}.title`,'Ünvan','Tasarım Direktörü')}${field(`references.${i}.org`,'Kurum / Şirket','Nova Teknoloji')}</div>
+   <div class="row2">${field(`references.${i}.phone`,'Telefon','+90 5xx xxx xx xx')}${field(`references.${i}.email`,'E-posta','ayse@eposta.com')}</div>`)).join('');}
+function levelDots(key,i,lvl){lvl=lvl||3;let h='<div class="lvl" data-lvl="'+key+'" data-i="'+i+'">';for(let n=1;n<=5;n++)h+=`<span class="dot ${n<=lvl?'on':''}" data-n="${n}"></span>`;return h+'</div>';}
+
+const NEW_ITEM={
+  experience:()=>({company:'',position:'',city:'',start:'',end:'',current:false,description:''}),
+  education:()=>({school:'',degree:'',field:'',start:'',end:'',gpa:'',description:''}),
+  skills:()=>({name:'',level:3}), languages:()=>({name:'',level:3}),
+  certificates:()=>({name:'',issuer:'',year:'',description:''}),
+  projects:()=>({name:'',description:'',link:''}),
+  references:()=>({name:'',title:'',org:'',phone:'',email:''}),
+};
+const LIST_RENDER={experience:listExperience,education:listEducation,skills:listSkills,languages:listLanguages,certificates:listCertificates,projects:listProjects,references:listReferences};
+function rebuildList(key){const host=$('#list_'+key);if(host)host.innerHTML=LIST_RENDER[key]();updateSecCount(key);}
+function moveItem(key,i,dir){const arr=current.data[key];if(!arr)return;const j=i+dir;if(j<0||j>=arr.length)return;const t=arr[i];arr[i]=arr[j];arr[j]=t;rebuildList(key);updatePreview();scheduleSave();}
+function moveCustomItem(ci,i,dir){const arr=current.data.custom[ci]&&current.data.custom[ci].items;if(!arr)return;const j=i+dir;if(j<0||j>=arr.length)return;const t=arr[i];arr[i]=arr[j];arr[j]=t;rebuildCustom(ci);updatePreview();scheduleSave();}
+function updateSecCount(key){const det=$('#list_'+key)?.closest('.fsec');if(!det)return;const cnt=det.querySelector('summary .cnt');const txt=countTxt(current.data[key]);if(cnt)cnt.textContent=txt;else if(txt){const s=document.createElement('span');s.className='cnt';s.textContent=txt;det.querySelector('summary .chev').before(s);}}
+
+/* ---------- form binding (delegation) ---------- */
+function bindForm(){
+  const pane=$('#formPane');
+  pane.addEventListener('input',e=>{
+    const hd=e.target.closest('[data-heading]');
+    if(hd){const key=hd.dataset.heading,lang=current.lang||'tr';if(!current.headings[lang])current.headings[lang]={};current.headings[lang][key]=hd.value;schedulePreview();scheduleSave();return;}
+    const el=e.target.closest('[data-model]'); if(!el)return;
+    const path=el.dataset.model;
+    const val=el.type==='checkbox'?el.checked:el.value;
+    setPath(current.data,path,val);
+    schedulePreview(); scheduleSave();
+  });
+  pane.addEventListener('change',e=>{
+    const el=e.target.closest('[data-model]'); if(el&&el.type==='checkbox'){updatePreview();}
+    if(e.target.matches('[data-opt]')){current.opts[e.target.dataset.opt]=e.target.checked;updatePreview();scheduleSave();}
+    if(e.target.matches('[data-ordnum]')){applyOrdNum(e.target);return;}
+    if(e.target.matches('[data-calfor]')){const path=e.target.dataset.calfor;const val=fmtMonth(e.target.value,current.lang);const ti=pane.querySelector('[data-model="'+path+'"]');if(ti)ti.value=val;setPath(current.data,path,val);updatePreview();scheduleSave();}
+    if(e.target.id==='photoInput'&&e.target.files[0])handlePhoto(e.target.files[0]);
+    if(e.target.id==='customColor')setAccent(e.target.value);
+  });
+  pane.addEventListener('keydown',e=>{if(e.target.matches('[data-ordnum]')&&e.key==='Enter'){e.preventDefault();applyOrdNum(e.target);e.target.blur();}});
+  pane.addEventListener('click',e=>{
+    if(e.target.closest('.grip')){e.preventDefault();return;}
+    if(e.target.closest('.ordnum')){e.stopPropagation();return;}
+    const mu=e.target.closest('[data-moveup]');
+    if(mu){e.preventDefault();moveSection(mu.dataset.moveup,-1);applyOrderDOM();updatePreview();scheduleSave();return;}
+    const md=e.target.closest('[data-movedown]');
+    if(md){e.preventDefault();moveSection(md.dataset.movedown,1);applyOrderDOM();updatePreview();scheduleSave();return;}
+    const mvu=e.target.closest('[data-mvup]');
+    if(mvu){e.preventDefault();moveItem(mvu.dataset.mvup,+mvu.dataset.i,-1);return;}
+    const mvd=e.target.closest('[data-mvdown]');
+    if(mvd){e.preventDefault();moveItem(mvd.dataset.mvdown,+mvd.dataset.i,1);return;}
+    const mcu=e.target.closest('[data-mvcup]');
+    if(mcu){e.preventDefault();moveCustomItem(+mcu.dataset.mvcup,+mcu.dataset.i,-1);return;}
+    const mcd=e.target.closest('[data-mvcdown]');
+    if(mcd){e.preventDefault();moveCustomItem(+mcd.dataset.mvcdown,+mcd.dataset.i,1);return;}
+    const tip=e.target.closest('[data-tip]');
+    if(tip){const f=tip.closest('.field');const ex=f.querySelector('.tipbox');if(ex)ex.remove();else{const b=document.createElement('div');b.className='tipbox';b.textContent=TIPS[tip.dataset.tip]||'';f.appendChild(b);}return;}
+    const cal=e.target.closest('[data-cal]');
+    if(cal){const mi=pane.querySelector('[data-calfor="'+cal.dataset.cal+'"]');if(mi){try{mi.showPicker?mi.showPicker():(mi.focus(),mi.click());}catch(_){mi.focus();}}return;}
+    const add=e.target.closest('[data-add]');
+    if(add){const k=add.dataset.add;current.data[k].push(NEW_ITEM[k]());rebuildList(k);updatePreview();scheduleSave();
+      const cards=$('#list_'+k).querySelectorAll('.subcard');const last=cards[cards.length-1];if(last){const inp=last.querySelector('input,textarea');if(inp)inp.focus();}return;}
+    const del=e.target.closest('[data-del]');
+    if(del){const k=del.dataset.del,i=+del.dataset.i;current.data[k].splice(i,1);rebuildList(k);updatePreview();scheduleSave();return;}
+    const aci=e.target.closest('[data-addcustomitem]');
+    if(aci){const ci=+aci.dataset.addcustomitem;current.data.custom[ci].items.push({title:'',sub:'',date:'',desc:''});rebuildCustom(ci);updatePreview();scheduleSave();
+      const cards=$('#list_custom_'+ci).querySelectorAll('.subcard');const last=cards[cards.length-1];if(last){const inp=last.querySelector('input,textarea');if(inp)inp.focus();}return;}
+    const dci=e.target.closest('[data-delcustomitem]');
+    if(dci){const ci=+dci.dataset.delcustomitem,i=+dci.dataset.i;current.data.custom[ci].items.splice(i,1);rebuildCustom(ci);updatePreview();scheduleSave();return;}
+    const ds=e.target.closest('[data-delsection]');
+    if(ds){const ci=+ds.dataset.delsection;current.data.custom.splice(ci,1);ensureMeta(current);rebuildAllForm();updatePreview();scheduleSave();return;}
+    if(e.target.closest('[data-addsection]')){openAddSectionModal();return;}
+    const dot=e.target.closest('.lvl .dot');
+    if(dot){const wrap=dot.closest('.lvl');const k=wrap.dataset.lvl,i=+wrap.dataset.i,n=+dot.dataset.n;current.data[k][i].level=n;wrap.querySelectorAll('.dot').forEach((dd,ix)=>dd.classList.toggle('on',ix<n));updatePreview();scheduleSave();return;}
+    if(e.target.closest('#tplBtn')){openTemplateModal();return;}
+    if(e.target.closest('#photoBtn')){$('#photoInput').click();return;}
+    if(e.target.closest('#photoDel')){current.data.personal.photo=null;refreshPhoto();updatePreview();scheduleSave();return;}
+    const sw=e.target.closest('.sw[data-color]');
+    if(sw){setAccent(sw.dataset.color);return;}
+  });
+  // drag & drop reorder
+  pane.addEventListener('dragstart',e=>{const g=e.target.closest('.grip');if(!g)return;const det=g.closest('[data-key]');if(!det||!det.parentElement||det.parentElement.id!=='secSort')return;_dragKey=det.dataset.key;det.classList.add('dragging');try{e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',_dragKey);}catch(_){}});
+  pane.addEventListener('dragover',e=>{if(!_dragKey)return;const det=e.target.closest('[data-key]');if(!det||det.parentElement.id!=='secSort'||det.dataset.key===_dragKey)return;e.preventDefault();const r=det.getBoundingClientRect();const after=(e.clientY-r.top)>r.height/2;pane.querySelectorAll('.dropbefore,.dropafter').forEach(x=>x.classList.remove('dropbefore','dropafter'));det.classList.add(after?'dropafter':'dropbefore');});
+  pane.addEventListener('drop',e=>{if(!_dragKey)return;e.preventDefault();const marker=pane.querySelector('.dropbefore,.dropafter');let targetKey=null,after=false;if(marker){targetKey=marker.dataset.key;after=marker.classList.contains('dropafter');}
+    pane.querySelectorAll('.dragging,.dropbefore,.dropafter').forEach(x=>x.classList.remove('dragging','dropbefore','dropafter'));
+    const o=current.order,from=o.indexOf(_dragKey);
+    if(from>=0&&targetKey&&targetKey!==_dragKey){o.splice(from,1);let ti=o.indexOf(targetKey);if(after)ti+=1;o.splice(ti,0,_dragKey);_dragKey=null;applyOrderDOM();updatePreview();scheduleSave();}else{_dragKey=null;}});
+  pane.addEventListener('dragend',()=>{_dragKey=null;pane.querySelectorAll('.dragging,.dropbefore,.dropafter').forEach(x=>x.classList.remove('dragging','dropbefore','dropafter'));});
+  renderMiniTpl();
+}
+let _dragKey=null;
+function rebuildCustom(ci){const host=$('#list_custom_'+ci);if(host)host.innerHTML=listCustom(ci);}
+function addCustomSection(preset){const s=Object.assign({},preset);s.id=uid();s.items=preset.layout==='list'?[{title:'',sub:'',date:'',desc:''}]:[];s.text='';current.data.custom.push(s);if(!current.order)current.order=[];current.order.push('custom:'+s.id);}
+function openAddSectionModal(){
+  const body=`<div class="addmenu">${SECTION_PRESETS.map((p,i)=>`<button data-preset="${i}"><span class="ai">${I[p.icon]||I.plus}</span><span><span style="font-weight:600;display:block">${esc(p.title)}</span><span class="muted-mini">${p.layout==='text'?'Serbest metin':'Liste'}</span></span></button>`).join('')}</div>`;
+  openModal('Yeni bölüm ekle','İstediğin bölüm türünü seç — başlığını sonra değiştirebilirsin.',body,[{label:'Kapat',cls:'btn',act:closeModal}]);
+  $('#modalHost').querySelector('.addmenu').addEventListener('click',ev=>{const b=ev.target.closest('[data-preset]');if(!b)return;const preset=SECTION_PRESETS[+b.dataset.preset];closeModal();addCustomSection(preset);rebuildAllForm();updatePreview();scheduleSave();
+    const secs=$('#formPane').querySelectorAll('.fsec.custom');const last=secs[secs.length-1];if(last){last.open=true;if(last.scrollIntoView)last.scrollIntoView({behavior:'smooth',block:'center'});}
+    toast('Bölüm eklendi',true);
+  });
+}
+function setAccent(c){current.accent=c;
+  $('#swatches')?.querySelectorAll('.sw[data-color]').forEach(s=>s.classList.toggle('on',s.dataset.color===c));
+  const cc=$('#customColor');if(cc)cc.value=c;
+  updatePreview();renderMiniTpl();scheduleSave();
+}
+function refreshPhoto(){const box=$('#photoPrev');if(box)box.innerHTML=current.data.personal.photo?`<img src="${current.data.personal.photo}">`:I.user;
+  const btn=$('#photoBtn');if(btn)btn.textContent=current.data.personal.photo?'Değiştir':'Fotoğraf yükle';
+  let del=$('#photoDel');
+  if(current.data.personal.photo&&!del){del=document.createElement('button');del.className='btn sm ghost';del.id='photoDel';del.style.marginLeft='6px';del.textContent='Kaldır';btn.after(del);}
+  else if(!current.data.personal.photo&&del){del.remove();}
+}
+function handlePhoto(file){
+  const reader=new FileReader();
+  reader.onload=()=>{const img=new Image();img.onload=()=>{
+    const max=440;let{width:w,height:h}=img;const r=Math.min(1,max/Math.max(w,h));w=Math.round(w*r);h=Math.round(h*r);
+    const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(img,0,0,w,h);
+    current.data.personal.photo=cv.toDataURL('image/jpeg',0.86);
+    refreshPhoto();updatePreview();scheduleSave();
+  };img.src=reader.result;};
+  reader.readAsDataURL(file);
+}
+function renderMiniTpl(){const m=$('#miniTpl');if(!m)return;m.innerHTML=`<div class="thumb-inner">${renderDoc(current,{sample:true})}</div>`;applyThumbs(m.parentElement);}
+
+/* ============================================================
+   TEMPLATE MODAL
+   ============================================================ */
+function openTemplateModal(){
+  const body=`<div class="tplgrid">${TPL_ORDER.map(t=>{
+    const demo={...current,template:t,accent:TEMPLATES[t].accent};
+    return `<div class="tplopt ${current.template===t?'on':''}" data-tpl="${t}"><div class="tp" id="tpprev_${t}"></div><div class="tl">${TEMPLATES[t].name}</div></div>`;
+  }).join('')}</div>`;
+  openModal('Şablon seç','Her şablonun önizlemesi senin bilgilerinle gösteriliyor.',body,[
+    {label:'Kapat',cls:'btn',act:closeModal}
+  ],true);
+  TPL_ORDER.forEach(t=>{const demo={...current,template:t,accent:TEMPLATES[t].accent};$('#tpprev_'+t).innerHTML=`<div class="thumb-inner">${renderDoc(demo,{sample:true})}</div>`;});
+  applyThumbs($('#modalHost'));
+  $('#modalHost').querySelector('.tplgrid').addEventListener('click',e=>{
+    const opt=e.target.closest('.tplopt');if(!opt)return;
+    const t=opt.dataset.tpl;current.template=t;current.accent=TEMPLATES[t].accent;
+    closeModal();
+    refreshDesignSection();
+    updatePreview();scheduleSave();toast(TEMPLATES[t].name+' şablonu uygulandı',true);
+  });
+}
+function refreshDesignSection(){
+  // update template name + mini + swatches selection
+  const det=$('#formPane').querySelector('.fsec'); if(!det)return;
+  det.querySelector('.fbody').innerHTML=`
+    <div class="field"><label>Şablon</label>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="width:54px;height:76px;border:1px solid var(--line);border-radius:7px;overflow:hidden;position:relative;flex:0 0 auto" class="mini"><div id="miniTpl"></div></div>
+        <div><div style="font-weight:600">${TEMPLATES[current.template].name}</div><button class="btn sm" id="tplBtn" style="margin-top:6px">Şablon değiştir</button></div>
+      </div>
+    </div>
+    <div class="field"><label>Renk teması</label><div class="swatches" id="swatches">
+      ${SWATCHES.map(c=>`<span class="sw ${current.accent===c?'on':''}" data-color="${c}" style="background:${c}"></span>`).join('')}
+      <label class="sw custom" title="Özel renk">${I.spark}<input type="color" id="customColor" value="${current.accent}"></label>
+    </div></div>`;
+  renderMiniTpl();
+}
+
+/* ============================================================
+   FORM REBUILD
+   ============================================================ */
+function rebuildAllForm(){
+  const pane=$('#formPane');
+  const prev={};
+  pane.querySelectorAll('.fsec').forEach(d=>{const k=d.dataset.key||('idx_'+[...pane.querySelectorAll('.fsec')].indexOf(d));prev[k]=d.open;});
+  pane.innerHTML=formHTML();
+  pane.querySelectorAll('.fsec').forEach(d=>{const k=d.dataset.key;if(k&&prev[k]!=null)d.open=prev[k];});
+  renderMiniTpl();
+}
+function moveSection(key,dir){const o=current.order;const i=o.indexOf(key);if(i<0)return;const j=i+dir;if(j<0||j>=o.length)return;const t=o[i];o[i]=o[j];o[j]=t;}
+function applyOrderDOM(){
+  const sort=$('#secSort'); if(!sort)return;
+  const map={}; [...sort.children].forEach(el=>{if(el.dataset&&el.dataset.key)map[el.dataset.key]=el;});
+  current.order.forEach(k=>{if(map[k])sort.appendChild(map[k]);});
+  const kids=[...sort.children].filter(el=>el.dataset&&el.dataset.key);
+  kids.forEach((el,i)=>{const up=el.querySelector('[data-moveup]'),dn=el.querySelector('[data-movedown]'),num=el.querySelector('.ordnum');if(up)up.disabled=(i===0);if(dn)dn.disabled=(i===kids.length-1);if(num){num.value=i+1;num.max=kids.length;}});
+}
+function moveSectionTo(key,target){const o=current.order;const i=o.indexOf(key);if(i<0)return;let t=Math.max(0,Math.min(o.length-1,target));o.splice(i,1);o.splice(t,0,key);}
+function applyOrdNum(inp){
+  const key=inp.dataset.ordnum; let v=parseInt(inp.value,10);
+  const total=current.order.length;
+  if(isNaN(v))v=current.order.indexOf(key)+1;
+  v=Math.max(1,Math.min(total,v));
+  moveSectionTo(key,v-1); applyOrderDOM(); updatePreview(); scheduleSave();
+}
+
+/* ============================================================
+   MODALS
+   ============================================================ */
+function openModal(title,sub,bodyHTML,buttons,big){
+  const host=$('#modalHost');
+  host.innerHTML=`<div class="scrim" id="scrim"><div class="modal ${big?'lg':''}">
+    <div class="m-head"><h3>${esc(title)}</h3>${sub?`<p>${esc(sub)}</p>`:''}</div>
+    <div class="m-body">${bodyHTML}</div>
+    <div class="m-foot" id="mfoot"></div>
+  </div></div>`;
+  const foot=$('#mfoot');
+  (buttons||[]).forEach(b=>{const el=document.createElement('button');el.className=b.cls||'btn';el.innerHTML=b.label;el.onclick=b.act;foot.appendChild(el);});
+  $('#scrim').addEventListener('mousedown',e=>{if(e.target.id==='scrim')closeModal();});
+}
+function closeModal(){$('#modalHost').innerHTML='';}
+function openPrompt(title,sub,def,cb){
+  openModal(title,sub,`<div class="field"><input class="inp" id="promptInp" value="${esc(def||'')}"></div>`,[
+    {label:'Vazgeç',cls:'btn',act:closeModal},
+    {label:'Kaydet',cls:'btn primary',act:()=>{const v=$('#promptInp').value.trim();closeModal();cb(v);}}
+  ]);
+  setTimeout(()=>{const i=$('#promptInp');if(i){i.focus();i.select();i.addEventListener('keydown',e=>{if(e.key==='Enter'){const v=i.value.trim();closeModal();cb(v);}});}},30);
+}
+function openConfirm(title,sub,confirmLabel,cb){
+  openModal(title,sub,`<div style="color:var(--muted);font-size:13.5px">Bu işlem geri alınamaz.</div>`,[
+    {label:'Vazgeç',cls:'btn',act:closeModal},
+    {label:confirmLabel||'Onayla',cls:'btn primary danger',act:()=>{closeModal();cb();}}
+  ]);
+  const b=$('#mfoot').lastChild;if(b){b.style.background='#b42318';b.style.borderColor='#b42318';}
+}
+
+/* ---------- new CV modal ---------- */
+let newPick={template:'oxford'};
+function openNewModal(){
+  newPick={template:'oxford'};
+  const body=`
+    <div class="field"><label>CV adı</label><input class="inp" id="newName" placeholder="Örn: Yazılım Mühendisi Başvurusu" value=""></div>
+    <div class="field"><label>Bir şablonla başla — sonra istediğin zaman değiştirebilirsin</label>
+      <div class="tplgrid" id="newTplGrid">${TPL_ORDER.map(t=>`<div class="tplopt ${newPick.template===t?'on':''}" data-tpl="${t}"><div class="tp" id="ntp_${t}"></div><div class="tl">${TEMPLATES[t].name}</div></div>`).join('')}</div>
+    </div>`;
+  openModal('Yeni CV oluştur','',body,[
+    {label:'Vazgeç',cls:'btn',act:closeModal},
+    {label:'Oluştur',cls:'btn primary',act:async()=>{const name=$('#newName').value.trim()||'Adsız CV';const t=newPick.template;closeModal();const cv=await createCV(name,t);openEditor(cv.id);}}
+  ],true);
+  TPL_ORDER.forEach(t=>{const demo={template:t,accent:TEMPLATES[t].accent,lang:'tr',data:blankData()};$('#ntp_'+t).innerHTML=`<div class="thumb-inner">${renderDoc(demo,{sample:true})}</div>`;});
+  applyThumbs($('#modalHost'));
+  $('#newTplGrid').addEventListener('click',e=>{const opt=e.target.closest('.tplopt');if(!opt)return;newPick.template=opt.dataset.tpl;$('#newTplGrid').querySelectorAll('.tplopt').forEach(o=>o.classList.toggle('on',o===opt));});
+  setTimeout(()=>$('#newName')?.focus(),30);
+}
+
+/* ============================================================
+   PDF
+   ============================================================ */
+let _printBound=false;
+async function downloadPDF(cv){
+  if(!cv)return;
+  const pr=$('#printRoot');
+  const pages=paginate(cv);
+  pr.innerHTML=pages.map(p=>`<div class="printpage">${p}</div>`).join('');
+  if(!_printBound){_printBound=true;window.addEventListener('afterprint',()=>{pr.innerHTML='';});}
+  try{ if(document.fonts&&document.fonts.ready) await document.fonts.ready; }catch(e){}
+  await new Promise(r=>setTimeout(r,80));
+  toast("Açılan pencerede Hedef = 'PDF olarak kaydet' seç",true);
+  try{ window.focus(); window.print(); }
+  catch(e){ toast('Yazdırma açılamadı. Klavyeden Ctrl/Cmd+P deneyebilirsin.',false); }
+}
+
+/* ============================================================
+   TOAST
+   ============================================================ */
+let toastTimer=null;
+function toast(msg,ok){const t=$('#toast');if(!t)return;t.innerHTML=`${ok?I.check:''}<span>${esc(msg)}</span>`;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2600);}
+
+/* ============================================================
+   INIT
+   ============================================================ */
+async function init(){
+  try{
+    const idx=await Store.get('cv_index');
+    DB.index=idx?JSON.parse(idx):[];
+    for(const m of DB.index){const raw=await Store.get('cv:'+m.id);if(raw){try{cvCache[m.id]=ensureMeta(JSON.parse(raw));}catch(e){}}}
+    // drop any index entries whose data failed to load
+    DB.index=DB.index.filter(m=>cvCache[m.id]);
+  }catch(e){console.warn('init',e);DB.index=[];}
+  renderGallery();
+}
+init();
+</script>
+<script data-goatcounter="https://cvatolyesi.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>
